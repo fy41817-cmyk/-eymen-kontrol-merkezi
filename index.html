@@ -1,0 +1,2392 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B0B0B;"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Akıllı Restoran Yönetim Sistemi"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Akıllı Restoran Yönetim Sistemi</title>
+<style>
+/* SOL MENÜ VE BASLIKSIZ ANA EKRAN */
+body>header{
+ display:none!important;
+}
+body>main{
+ margin:0 0 0 145px!important;
+ max-width:none!important;
+ padding:10px!important;
+}
+body>main>.tabs{
+ position:fixed!important;
+ left:0!important;
+ top:0!important;
+ bottom:0!important;
+ width:135px!important;
+ margin:0!important;
+ padding:10px 6px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ overflow-y:auto!important;
+ z-index:99999!important;
+ background:#100b1c!important;
+ border-right:1px solid #a855f7!important;
+}
+body>main>.tabs button{
+ width:100%!important;
+ text-align:left!important;
+ white-space:normal!important;
+ font-size:11px!important;
+ padding:9px 6px!important;
+}
+@media(max-width:520px){
+ body>main{margin-left:125px!important;padding:6px!important}
+ body>main>.tabs{width:118px!important}
+}:root{--brand:#D9A441;--brand-dark:#3B001F;--brand-soft:#5A1738;--brand-pink:#D393B3;--brand-red:#AE2E3A;--spice:#F8C808;--ink:#FFF4D2;--muted:#E6C9D7;--line:#A87542;--bg:#68002F;--amber:#5A1738;--red:#70202F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;background-image:linear-gradient(rgba(104,0,47,.88),rgba(104,0,47,.88)),url('./fy-icon-144.png');background-repeat:no-repeat;background-position:center;background-size:cover,min(78vw,420px) auto;background-attachment:fixed}
+.stat,.panel{background:#5A1738;color:#FFF4D2;border:1px solid #D9A441}
+.stat span,.sub,th{color:#F2D58A}
+.row{border-color:#D9A441}
+table td,table th{border-color:#A87542}
+
+.brandname{font-size:12px;font-weight:800;letter-spacing:2px;color:#ffe9f2}
+header small{opacity:.9;letter-spacing:1.2px}header h1{font-size:23px;margin:3px 0}header p{margin:0;opacity:.9;font-size:13px}
+main{max-width:1120px;margin:22px auto;padding:0 16px 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:25px;display:block;margin-top:5px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}.tabs button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;white-space:nowrap;color:var(--ink);cursor:pointer}
+.tabs button.active{background:var(--brand);color:white;border-color:var(--brand);box-shadow:0 3px 9px #96004b25}
+.panel h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}.row label{display:flex;gap:10px;align-items:center;cursor:pointer}.row input[type=checkbox]{width:19px;height:19px;accent-color:var(--brand)}
+.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+button.primary{background:var(--brand);color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;box-shadow:0 2px 6px #96004b22}button.primary:hover{background:var(--brand-dark)}
+button.secondary{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:9px;width:100%;background:white}
+.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}
+.notice{padding:11px 13px;border-radius:10px;background:var(--amber);font-size:13px;margin:12px 0}.danger{background:var(--red)}
+.hidden{display:none}.empty{color:var(--muted);padding:18px 0;text-align:center}
+footer{color:var(--muted);font-size:12px;margin-top:16px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}header{padding:16px}.brandmark{width:46px;height:46px;flex-basis:46px}.stat{padding:13px}.stat strong{font-size:22px}}
+.report-head{text-align:center;border-bottom:3px solid #96004B;padding-bottom:10px}.report-head h1{font-size:21px;color:#96004B;margin:0}.report-head p{font-size:11px;letter-spacing:1px;color:#555}.report-meta{display:flex;justify-content:space-between;gap:15px;margin:18px 0;font-size:12px}.report-head~h3{font-size:14px;margin:18px 0 7px}.notes{border:1px solid #bbb;padding:12px;min-height:55px;font-size:12px;overflow-wrap:anywhere}.signatures{display:flex;justify-content:space-between;gap:35px;margin-top:45px}.signatures div{width:45%;border-top:1px solid #333;text-align:center;padding-top:8px;font-size:12px}.report-foot{text-align:center;color:#666;font-size:10px;margin-top:22px}
+@page{size:A4;margin:14mm}
+@media print{
+ body{background:white!important;color:#111!important;font-size:11px}
+ body *{visibility:hidden!important}
+ #salesReportPanel,#salesReportPanel *{visibility:visible!important}
+ #salesReportPanel{position:absolute;left:0;top:0;width:100%;padding:0;margin:0}
+ header,main>.stats,main>.tabs,main>#checks,main>#expiry,main>#stock,main>#staff,main>#reports>h2,main>#reports>.sub,main>#reports>.actions,main>#reports>.formgrid,main>#history,main>footer{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ #printReport,#printReport *{visibility:visible!important}#printReport{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important}
+ #printReport{display:block!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important}
+ #printReport table{width:100%;min-width:0;border-collapse:collapse}
+ #printReport th,#printReport td{border:1px solid #aaa;padding:6px;font-size:10px;color:#111}
+ #printReport th{background:#eee!important}
+ #printReport h3{page-break-after:avoid}
+}
+ .stat,.panel{background:#5A1738!important;color:#FFF4D2!important;border:1px solid #D9A441!important}
+.stat span,.sub,th,.panel h2{color:#F2D58A!important}
+.stat strong,td,.row,label{color:#FFF4D2}
+.tabs button{background:#5A1738;color:#FFF4D2;border-color:#D9A441}
+.tabs button.active,button.primary{background:#D9A441;color:#3B001F}
+input,select,textarea{background:#5A1738;color:#FFF4D2;border-color:#D9A441}
+ 
+/* NEON MOR TASARIM */
+:root{
+  --bg:#090914;
+  --panel:#151525;
+  --brand:#a855f7;
+  --brand-soft:#24133b;
+  --line:#49306b;
+  --ink:#f5efff;
+  --muted:#b7a9ca;
+}
+body{
+  background:radial-gradient(ellipse at top,#211038 0%,#0b0b17 55%,#070710 100%) !important;
+  color:#f5efff !important;
+}
+header,.panel,.stat,.formgrid,.notice{
+  background:linear-gradient(145deg,#19172a,#11111e) !important;
+  border:1px solid #49306b !important;
+  border-radius:16px !important;
+  box-shadow:0 0 12px #9b4dff20, inset 0 0 12px #9b4dff08 !important;
+}
+h1,h2,h3,.brandname{
+  color:#e8caff !important;
+}
+.tabs button{
+  background:#191525 !important;
+  color:#d9c8ee !important;
+  border:1px solid #49306b !important;
+  border-radius:12px !important;
+}
+.tabs button.active,.button.primary,button.primary{
+  background:linear-gradient(135deg,#7c2bd9,#bd55ff) !important;
+  color:white !important;
+  border-color:#d18aff !important;
+  box-shadow:0 0 14px #a855f780 !important;
+}
+input,select,textarea{
+  background:#100e1b !important;
+  color:#fff !important;
+  border:1px solid #7545a5 !important;
+  border-radius:10px !important;
+}
+table th{
+  background:#28163e !important;
+  color:#e8caff !important;
+}
+table td{
+  border-color:#49306b !important;
+}
+button{
+  transition:all .2s ease;
+}
+/* NEON GRAFIK TASARIMI */
+.dash-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+ margin-top:18px;
+}
+.dash-card{
+ min-width:0;
+ padding:18px;
+ border:1px solid #7545a5;
+ border-radius:18px;
+ background:linear-gradient(145deg,#211633,#11111e);
+ box-shadow:0 0 16px #a855f733;
+}
+.dash-wide{grid-column:1/-1}
+.dash-card h3{
+ color:#e8caff;
+ margin:0 0 16px;
+ font-size:17px;
+}
+#dashRevenueChart,#dashGoalChart,#dashProductChart,
+#dashStaffRanking,#dashStockCards{
+ width:100%;
+ min-width:0;
+}
+#dashRevenueChart{
+ overflow-x:auto;
+}
+.dash-card strong{
+ color:#e9d5ff;
+}
+.dash-card b{
+ color:#f5efff;
+}
+@media(max-width:680px){
+ .dash-grid{grid-template-columns:1fr;gap:12px}
+ .dash-wide{grid-column:auto}
+ .dash-card{padding:14px}
+  /* ANA SAYFA - MOR NEON TASARIM */
+#dashboard{
+ background:linear-gradient(145deg,#160d25,#090711);
+ border:1px solid #8b35bd;
+ border-radius:22px;
+ padding:20px;
+ box-shadow:0 0 25px #a855f733;
+ color:#fff;
+}
+
+#dashboard h2{
+ color:#f0caff;
+ font-size:25px;
+ text-shadow:0 0 14px #c026d3;
+}
+
+#dashboard .sub{
+ color:#c7a8df;
+}
+
+#dashboard .stats{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:10px;
+}
+
+#dashboard .stat{
+ background:linear-gradient(145deg,#32134b,#171025);
+ border:1px solid #a855f7;
+ border-radius:16px;
+ padding:15px 10px;
+ box-shadow:0 0 13px #a855f733;
+ min-width:0;
+}
+
+#dashboard .stat span{
+ color:#d8b4fe;
+ font-size:12px;
+}
+
+#dashboard .stat strong{
+ display:block;
+ color:#fff;
+ font-size:20px;
+ margin-top:8px;
+ overflow-wrap:anywhere;
+}
+
+.compact-dash{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+ margin-top:18px;
+}
+
+.compact-dash .dash-card{
+ min-width:0;
+ padding:15px;
+ border:1px solid #bd4cff;
+ border-radius:18px;
+ background:linear-gradient(145deg,#29143e,#110c1c);
+ box-shadow:0 0 16px #c026d355;
+ overflow:hidden;
+}
+
+.compact-dash .dash-card h3{
+ color:#f0caff;
+ font-size:15px;
+ margin:0 0 13px;
+}
+
+.compact-dash .dash-span{
+ grid-column:1/-1;
+}
+
+#dashRevenueChart,
+#dashSalesDistribution,
+#dashProductChart,
+#dashStaffRanking,
+#dashStockCards{
+ width:100%;
+ min-width:0;
+}
+
+#dashStaffRanking > div > div{
+ transition:transform .2s,box-shadow .2s;
+}
+
+#dashStaffRanking > div > div:hover{
+ transform:translateY(-4px);
+ box-shadow:0 0 18px #c026d366;
+}
+
+#dashboard svg{
+ max-width:100%;
+}
+
+@media(max-width:680px){
+ #dashboard{
+  padding:12px;
+  border-radius:16px;
+ }
+ #dashboard .stats{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+ }
+ #dashboard .stat{
+  padding:12px 9px;
+ }
+ #dashboard .stat strong{
+  font-size:17px;
+ }
+ .compact-dash{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+ }
+ .compact-dash .dash-card{
+  padding:10px;
+  border-radius:14px;
+ }
+ .compact-dash .dash-card h3{
+  font-size:13px;
+ }
+ .compact-dash .dash-span{
+  grid-column:1/-1;
+ }
+}
+
+@media(min-width:1000px){
+ .compact-dash{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ }                                     }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header><div class="brandline"><div class="brandmark" aria-label="Tavuk Dünyası temalı uygulama simgesi">TD</div><div><div class="brandname">RESTORAN OPERASYON PLATFORMU</div><h1>Akıllı Restoran Yönetim Sistemi</h1><p>Günlük operasyon · SKT takibi · Stok yönetimi · Raporlama</p></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="backupExport">Yedeği indir</button><button class="secondary" id="backupImportBtn">Yedek yükle</button><input id="backupFile" type="file" accept="application/json" style="display:none"></div></div></header>
+<div id="pwaInstallBar" style="display:none;max-width:1120px;margin:12px auto;padding:0 16px"><button class="primary" id="pwaInstallBtn" style="width:100%">Uygulamayı telefona yükle</button></div>
+<main>
+ 
+<section id="dashboard" class="panel">
+  <h2>✨ Restoran Ana Paneli</h2>
+  <p class="sub">Günlük performans ve operasyon özeti</p>
+ <div class="dash-card" id="monthlyGoals">
+<h3>🎯 RESTORAN AYLIK HEDEFLERİ</h3>
+<div class="formgrid">
+<label>Genel ciro hedefi (₺)<input id="goalRevenue" type="number" placeholder="8000000"></label>
+<label>Tabak hedefi<input id="goalPlates" type="number" placeholder="16000"></label>
+<label>Tatlı hedefi<input id="goalDessert" type="number" placeholder="1000"></label>
+<label>Çorba hedefi<input id="goalSoup" type="number" placeholder="2300"></label>
+</div>
+<p>Başlangıç hedefi: %10 · İçecek hedefi: %25</p>
+<button class="primary" id="saveMonthlyGoals">Aylık hedefleri kaydet</button>
+ </div>
+ <div class="stats">
+    <div class="stat"><span>Bugünkü ciro</span><strong id="dashTodayRevenue">₺0</strong></div>
+    <div class="stat"><span>Satış hedefi</span><strong id="dashTodayTarget">₺0</strong></div>
+    <div class="stat"><span>Hedef gerçekleşme</span><strong id="dashTodayRate">-%</strong></div>
+    <div class="stat"><span>Ürün adedi</span><strong id="dashTodayUnits">0</strong></div>
+    <div class="stat"><span>Aylık ciro</span><strong id="dashMonthRevenue">₺0</strong></div>
+  </div>
+ <div class="dash-grid premium-graphs">
+  <div class="dash-card"><h3>💰 Genel Ciro</h3><div id="dashRevenueChart"></div></div>
+  <div class="dash-card"><h3>🍽️ Tabak Hedefi</h3><div id="dashPlateChart"></div></div>
+  <div class="dash-card"><h3>🟣 Başlangıç</h3><div id="dashStartChart"></div></div>
+  <div class="dash-card"><h3>🔵 K. Başlangıç</h3><div id="dashKStartChart"></div></div>
+  <div class="dash-card"><h3>🟢 İçecek</h3><div id="dashDrinkChart"></div></div>
+  <div class="dash-card"><h3>🍰 Tatlı</h3><div id="dashDessertChart"></div></div>
+  <div class="dash-card"><h3>🥣 Çorba</h3><div id="dashSoupChart"></div></div>
+  <div class="dash-card"><h3>🏆 Personel Performansı</h3><div id="dashStaffRanking"></div></div>
+  <div class="dash-card dash-span"><h3>📦 Stok Durumu</h3><div id="dashStockCards"></div></div>
+
+<div id="plateEntryPanel" class="dash-card" style="margin-top:14px;border:1px solid #d9a441;padding:14px">
+  <h3>🍽️ Günlük Tabak Girişi</h3>
+  <div class="formgrid">
+    <label>Tarih
+      <input id="plateEntryDate" type="date">
+    </label>
+    <label>Günlük tabak sayısı
+      <input id="plateEntryCount" type="number" min="0" step="1" placeholder="Örn. 650">
+    </label>
+  </div>
+  <button type="button" class="primary" id="savePlateEntry" style="width:100%;margin-top:10px">Tabak Sayısını Kaydet</button>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><span>Bugünkü tabak</span><strong id="plateTodayTotal">0</strong></div>
+    <div class="stat"><span>Bu ay toplam</span><strong id="plateMonthTotal">0</strong></div>
+    <div class="stat"><span>Aylık hedefe kalan</span><strong id="plateRemaining">0</strong></div>
+  </div>
+  <div id="plateEntryHistory"></div>
+</div>
+
+  <div style="display:none">
+    <div id="dashSalesDistribution"></div>
+    <div id="dashProductChart"></div>
+  </div>
+ </div>
+</section> 
+
+ <nav class="tabs">
+  <button class="active" data-tab="dashboard">🏠 Ana Sayfa</button>
+<button data-tab="checks">Günlük kontroller</button>
+<button data-tab="expiry">SKT takibi</button>
+<button data-tab="stock">Stok takibi</button>
+<button data-tab="staff">Personel performansı</button>
+<button data-tab="handover">Vardiya devir teslim</button>
+
+<details class="menu-group">
+  <summary>📊 Raporlar</summary>
+  <button data-tab="reports">Yönetim raporları</button>
+  <button data-tab="history">Geçmiş kayıtlar</button>
+</details>
+
+<details class="menu-group">
+  <summary>⚙ Diğer işlemler</summary>
+  <button data-tab="minutes">Tutanak</button>
+  <button data-tab="notes">Notlar</button>
+</details>
+ </nav>
+<section id="handover" class="panel hidden">
+<h2>Vardiya Devir Teslim</h2>
+<p class="sub">Vardiyalar arası önemli bilgileri aktarın.</p>
+
+<label>Devreden personel</label>
+<input id="handoverFrom" placeholder="Ad soyad">
+
+<label>Devralan personel</label>
+<input id="handoverTo" placeholder="Ad soyad">
+
+<label>Sabah gelen müdürün bilmesi gereken önemli olay veya konu</label>
+<textarea id="handoverImportant" rows="4"></textarea>
+
+<label>Kasa durumu</label>
+<select id="handoverCashStatus">
+<option>Sorun yok</option>
+<option>Kasa açığı var</option>
+<option>Kasada fazla var</option>
+<option>Kontrol gerekli</option>
+</select>
+
+<label>Kasa açıklaması</label>
+<textarea id="handoverCashNote" rows="2"></textarea>
+
+<label>Sabah yapılması gereken önemli işler</label>
+<textarea id="handoverTasks" rows="4"></textarea>
+
+<label>Temizlik eksikleri</label>
+<textarea id="handoverCleaning" rows="3"></textarea>
+
+<label>Arızalı ekipman veya cihazlar</label>
+<textarea id="handoverEquipment" rows="3"></textarea>
+
+<label>Diğer açıklamalar</label>
+<textarea id="handoverOther" rows="3"></textarea>
+
+<button class="primary" id="saveHandover">Devir teslimi kaydet</button>
+<div id="handoverMsg"></div>
+</section>
+<section id="minutes" class="panel hidden">
+<h2>Tutanak Oluştur</h2>
+<p class="sub">Olay ve personel tutanaklarını kaydedin.</p>
+
+<label>Tarih</label>
+<input id="minuteDate" type="date">
+
+<label>Saat</label>
+<input id="minuteTime" type="time">
+
+<label>Tutanağı düzenleyen</label>
+<input id="minuteAuthor" placeholder="Ad soyad">
+
+<label>İlgili personel</label>
+<input id="minutePeople" placeholder="Ad soyad">
+
+<label>Tutanak konusu</label>
+<input id="minuteTitle" placeholder="Olayın başlığı">
+
+<label>Olayın açıklaması</label>
+<textarea id="minuteDescription" rows="5"></textarea>
+
+<label>Alınan aksiyon / sonuç</label>
+<textarea id="minuteAction" rows="4"></textarea>
+
+<button class="primary" id="saveMinute">Tutanağı Kaydet</button>
+<button class="secondary" id="printMinute">Tutanağı Yazdır / PDF</button>
+<div id="minuteMsg"></div>
+</section>
+<section id="notes" class="panel hidden">
+<h2>Notlar</h2>
+<p class="sub">Günlük ürün notları ve genel notlar</p>
+
+<div class="tabs">
+<button type="button" id="dailyProductTab" class="active">Günlük ürün notları</button>
+<button type="button" id="generalNotesTab">Genel notlar</button>
+</div>
+
+<div id="dailyProductNotes">
+<div class="notice">Ürün miktarlarını ve kontrol saatlerini buradan takip edin.</div>
+<div class="actions">
+<button class="secondary" id="enableNoteNotifications">Bildirim iznini aç</button>
+</div>
+<div class="tablewrap">
+<table style="min-width:720px">
+<thead>
+<tr><th>Ürün</th><th>Miktar</th><th>Birim</th><th>Kontrol saati</th></tr>
+</thead>
+<tbody id="dailyProductRows"></tbody>
+</table>
+</div>
+<div class="actions">
+<button class="primary" id="saveDailyProductNotes">Günlük notları kaydet</button>
+</div>
+<div id="dailyProductMsg"></div>
+</div>
+
+<div id="generalNotes" class="hidden">
+<label>Not başlığı</label>
+<input id="generalNoteTitle" placeholder="Not başlığı">
+<label>Not açıklaması</label>
+<textarea id="generalNoteText" rows="4"></textarea><label>Fotoğraf ekle</label>
+<input id="generalNotePhoto" type="file" accept="image/*">
+<button class="primary" id="saveGeneralNote">Genel notu kaydet</button>
+<div id="generalNotesList"></div>
+</div>
+ <div class="actions">
+<button class="primary" type="button" id="printAllNotes">Tüm notları A4 yazdır</button>
+ </div>
+</section>
+<section id="checks" class="panel hidden">
+ <div class="stat"><span>Kontrol tamamlandı</span><strong id="doneCount">0 / 0</strong></div>
+
+ <h2>Günlük kontrol listesi</h2><p class="sub">Kontrol ettiğiniz maddeleri işaretleyin. İşaretler bu cihazdaki tarayıcıda saklanır.</p>
+ <div class="formgrid" style="grid-template-columns:1fr auto">
+  <input id="newCheck" placeholder="Yeni kontrol maddesi yazın">
+  <button class="primary" id="addCheck">Madde ekle</button>
+ </div>
+ <div id="checkList"></div>
+ <div style="margin-top:14px">
+  <label for="responsible" class="sub">Kontrolü yapan kişi</label>
+  <input id="responsible" placeholder="Ad soyad">
+  <label for="dailyNotes" class="sub" style="display:block;margin-top:10px">Günlük açıklama / yapılan işlemler</label>
+  <textarea id="dailyNotes" rows="4" placeholder="Yapılan işlemleri, eksikleri ve açıklamaları yazın..."></textarea>
+ </div>
+ <div class="actions"><button class="secondary" id="resetChecks">Bugünkü işaretleri sıfırla</button><button class="primary" id="saveChecks">Bugünkü kontrolü kaydet</button><button class="primary" id="makeReport">A4 rapor / PDF oluştur</button></div>
+ <div id="checkMsg" class="sub" aria-live="polite"></div>
+</section>
+<section id="expiry" class="panel hidden">
+ <h2>SKT takip listesi</h2><p class="sub">Ürünleri ve son tüketim tarihlerini ekleyin. Tarihi yaklaşan ürünler uyarıyla gösterilir.</p>
+ <div class="formgrid">
+  <input id="expName" placeholder="Ürün adı"><input id="expDate" type="date" aria-label="Son tüketim tarihi">
+  <input id="expQty" placeholder="Miktar (örn. 2 kg)"><button class="primary" id="addExpiry">Ürün ekle</button>
+ </div>
+ <div id="expiryNotice"></div><div class="tablewrap"><table><thead><tr><th>Ürün</th><th>SKT</th><th>Miktar</th><th>Durum</th><th></th></tr></thead><tbody id="expiryRows"></tbody></table></div>
+</section>
+<section id="stock" class="panel hidden">
+<h2>Stok takip listesi</h2>
+<p class="sub">Ürün miktarlarını takip edin, giriş ve çıkışları kaydedin.</p>
+<div class="formgrid">
+<input id="stockName" placeholder="Ürün adı">
+<input id="stockQty" type="number" min="0" step="any" placeholder="Mevcut miktar">
+<select id="stockUnit">
+<option value="adet">Adet</option>
+<option value="paket">Paket</option>
+<option value="kg">Kg</option>
+<option value="gram">Gram</option>
+<option value="litre">Litre</option>
+<option value="koli">Koli</option>
+<option value="şişe">Şişe</option>
+</select>
+<input id="stockMin" type="number" min="0" step="any" placeholder="Minimum miktar">
+<button class="primary" id="addStock">Stok ekle</button>
+</div>
+<div id="stockNotice"></div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Ürün</th><th>Mevcut</th><th>Minimum</th><th>Durum</th><th>İşlem</th></tr></thead>
+<tbody id="stockRows"></tbody>
+</table>
+</div>
+<h3>Stok hareket geçmişi</h3>
+<div id="stockMovementHistory"></div>
+</section>
+
+<section id="staff" class="panel hidden">
+ <h2>Personel performans ve satış kayıtları</h2>
+ <p class="sub">Her personelin günlük ürün satışlarını ve cirosunu kaydedin. Kayıtlar tarih bazında bu cihazda saklanır.</p>
+ <div class="formgrid">
+  <input id="staffDate" type="date" aria-label="Kayıt tarihi">
+  <input id="staffName" placeholder="Personel ismi">
+  <input id="staffStart" type="number" min="0" step="1" placeholder="Başlangıç adedi">
+  <input id="staffKStart" type="number" min="0" step="1" placeholder="K. Başlangıç adedi">
+  <input id="staffSoup" type="number" min="0" step="1" placeholder="Çorba adedi">
+  <input id="staffDessert" type="number" min="0" step="1" placeholder="Tatlı adedi">
+  <input id="staffDrink" type="number" min="0" step="1" placeholder="Ferahlatan içecek adedi">
+  <input id="staffRevenue" type="number" min="0" step="0.01" placeholder="Genel ciro (₺)">
+  <input id="staffStartRevenue" type="number" min="0" step="0.01" placeholder="Başlangıç cirosu (₺)">
+  <input id="staffTarget" type="number" min="0" step="0.01" placeholder="Hedef (₺)">
+  <button class="primary" id="saveStaff">Personel satışını kaydet</button>
+ </div>
+ <div class="notice">Aynı personel ve aynı tarih için yeniden kayıt girersen mevcut kayıt güncellenir.</div>
+ <h3>Satış kayıtları</h3>
+ <div class="formgrid" style="grid-template-columns:1fr 1fr">
+  <input id="staffFilterDate" type="date" aria-label="Tarihe göre filtrele">
+  <input id="staffFilterName" placeholder="Personel adına göre ara">
+ </div>
+ <div id="staffSummary" class="stats" style="grid-template-columns:repeat(3,1fr)"></div>
+ <div class="tablewrap"><table><thead><tr><th>Sıra</th><th>Tarih</th><th>Personel</th><th>Başlangıç</th><th>K.Baş.</th><th>Çorba</th><th>Tatlı</th><th>İçecek</th><th>Ciro</th><th>Hedef</th><th>Gerç.</th><th></th></tr></thead><tbody id="staffRows"></tbody></table></div>
+ <div class="actions">
+  <button class="primary" id="staffImportBtn">Excel dosyasından aktar (.xlsx / .xls / .csv)</button>
+  <button class="secondary" id="staffTemplate">Örnek Excel şablonunu indir</button>
+  <button class="secondary" id="staffExport">Personel kayıtlarını CSV indir</button>
+  <input id="staffImportFile" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none">
+ </div>
+ <div class="notice">Excel dosyanı doğrudan <b>.xlsx</b>, <b>.xls</b> veya <b>.csv</b> biçiminde seçebilirsin. Sütunlar: Tarih, Personel, Başlangıç, K.Başlangıç, Çorba, Tatlı, Ferahlatan içecek, Genel ciro, Hedef. Aynı tarih ve personel varsa mevcut kayıt güncellenir.</div>
+ <div id="staffImportMsg" class="sub" aria-live="polite"></div>
+</section>
+<section id="reports" class="panel hidden">
+ <h2>Günlük · Haftalık · Aylık yönetim raporları</h2>
+ <p class="sub">Seçtiğin tarih aralığındaki personel satışlarını ve ürün toplamlarını otomatik hesaplar.</p>
+ <div class="actions">
+  <button class="secondary" id="reportToday">Bugün</button>
+  <button class="secondary" id="reportWeek">Bu hafta</button>
+  <button class="secondary" id="reportMonth">Bu ay</button>
+ </div>
+ <div class="formgrid" style="grid-template-columns:1fr 1fr">
+  <label>Başlangıç tarihi<input id="reportFrom" type="date"></label>
+  <label>Bitiş tarihi<input id="reportTo" type="date"></label>
+ </div>
+ <div class="actions"><button class="primary" id="runReport">Raporu oluştur</button><button class="secondary" id="printSalesReport">Raporu yazdır / PDF</button><button class="secondary" id="exportSalesReport">Raporu Excel uyumlu indir</button></div>
+ <div id="salesReportPanel" style="margin-top:16px"><div class="empty">Bir tarih aralığı seçip raporu oluştur.</div></div>
+</section>
+
+<section id="printReport" class="panel hidden"></section>
+<section id="history" class="panel hidden">
+ <h2>Geçmiş günlük kayıtlar</h2>
+ <p class="sub">Kaydettiğiniz eski günleri seçin; kontrol sonuçlarını, açıklamaları, o günkü SKT ve stok durumunu görüntüleyin.</p>
+ <div class="formgrid" style="grid-template-columns:1fr auto">
+  <select id="historyDate" aria-label="Geçmiş kayıt tarihi"><option value="">Kayıtlı gün seçin</option></select>
+  <button class="primary" id="viewHistory">Kaydı görüntüle</button>
+ </div>
+ <div id="historyList"></div>
+ <div id="historyDetail"></div>
+</section>
+
+
+<section id="targetManagement" class="panel hidden">
+  <h2>🎯 PERSONEL HEDEF YÖNETİMİ</h2>
+  <p class="sub">Personel bazlı günlük ve aylık satış performansı</p>
+
+  <div class="target-panel">
+    <h3>📊 Personel performansları</h3>
+    <p class="sub">Bir personelin kartına dokunarak tüm hedef ve satış detaylarını görüntüleyin.</p>
+    <div id="tmStaffCards"></div>
+  </div>
+
+  <!-- Eski hesaplama kodlarıyla uyumluluk alanı -->
+  <div style="display:none">
+    <strong id="tmGeneralGoal">₺0</strong>
+    <strong id="tmRevenue">₺0</strong>
+    <strong id="tmRemaining">₺0</strong>
+    <strong id="tmDailyGoal">₺0</strong>
+    <div id="tmStaffList"></div>
+    <div id="tmDailyList"></div>
+    <input id="tmName">
+    <input id="tmMonthlyTarget">
+    <select id="tmDayOff">
+      <option value="1">Pazartesi</option>
+      <option value="2">Salı</option>
+      <option value="3">Çarşamba</option>
+      <option value="4">Perşembe</option>
+      <option value="5">Cuma</option>
+      <option value="6">Cumartesi</option>
+      <option value="0">Pazar</option>
+    </select>
+    <button id="tmSave">Kaydet</button>
+  </div>
+</section>
+
+
+
+<script>
+(function(){
+  const section=document.getElementById('targetManagement');
+  const nav=document.querySelector('main>.tabs');
+
+  const tab=document.createElement('button');
+  tab.textContent='🎯 Hedef Yönetimi';
+  tab.dataset.tab='targetManagement';
+  nav.insertBefore(tab,nav.querySelector('details'));
+
+  document.querySelectorAll('[data-tab]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn!==tab)section.classList.add('hidden');
+    });
+  });
+
+  tab.addEventListener('click',()=>{
+    section.classList.remove('hidden');
+    renderTargetManagement();
+  });
+
+  const days=['Pazar','Pazartesi','Salı','Çarşamba',
+              'Perşembe','Cuma','Cumartesi'];
+
+  function moneyTM(value){
+    return Number(value||0).toLocaleString('tr-TR',{
+      style:'currency',currency:'TRY',
+      maximumFractionDigits:0
+    });
+  }
+
+  function nameKey(name){
+    return String(name||'').trim().toLocaleLowerCase('tr-TR');
+  }
+
+  window.renderTargetManagement=function(){
+    data.staffTargets=data.staffTargets||{};
+
+    const now=new Date();
+    const year=now.getFullYear();
+    const month=now.getMonth();
+    const monthKey=year+'-'+String(month+1).padStart(2,'0');
+    const daysInMonth=new Date(year,month+1,0).getDate();
+
+    const monthlyRows=data.staff.filter(x=>
+      x.date&&x.date.slice(0,7)===monthKey
+    );
+
+    const totalRevenue=monthlyRows.reduce((s,x)=>
+      s+Number(x.revenue||0),0
+    );
+
+    const generalGoal=Number(data.monthlyGoals?.goalRevenue||0);
+
+    
+
+    const people={};
+
+    data.staff.forEach(x=>{
+      const k=nameKey(x.name);
+      if(!k)return;
+      people[k]=x.name;
+    });
+
+    Object.values(data.staffTargets).forEach(x=>{
+      people[nameKey(x.name)]=x.name;
+    });
+
+    const names=Object.values(people);
+
+    document.getElementById('tmStaffList').innerHTML=
+      names.map(n=>'<option value="'+escapeTM(n)+'"></option>').join('');
+
+    let dailyGoal=0;
+    let dailyHTML='';
+    let cardsHTML='';
+
+    names.sort((a,b)=>a.localeCompare(b,'tr'));
+
+        const workDaysByPerson={};
+    let totalStaffWorkDays=0;
+
+    names.forEach(name=>{
+      const key=nameKey(name);
+      const config=data.staffTargets[key]||{name,dayOff:1};
+      const dayOff=Number(config.dayOff??1)===7?1:Number(config.dayOff??1);
+      let workDays=0;
+
+      for(let d=1;d<=daysInMonth;d++){
+        if(new Date(year,month,d).getDay()!==dayOff){
+          workDays++;
+        }
+      }
+
+      workDaysByPerson[key]=workDays;
+      totalStaffWorkDays+=workDays;
+    });
+
+    names.forEach(name=>{
+      const key=nameKey(name);
+      const config=data.staffTargets[key]||{name,dayOff:1};
+      const dayOff=Number(config.dayOff??1)===7?1:Number(config.dayOff??1);
+      const workDays=workDaysByPerson[key]||0;
+      const target=totalStaffWorkDays
+        ? generalGoal*workDays/totalStaffWorkDays : 0;
+      const personRows=monthlyRows.filter(x=>
+        nameKey(x.name)===key
+      );
+
+      const actual=personRows.reduce((s,x)=>
+        s+Number(x.revenue||0),0
+      );
+
+      const todayActual=personRows.filter(x=>x.date===today())
+        .reduce((s,x)=>s+Number(x.revenue||0),0);
+
+      const todayOff=dayOff!==7&&now.getDay()===dayOff;
+      const dailyTarget=workDays?target/workDays:0;
+      const pct=target?Math.round(actual/target*100):0;
+      const remaining=Math.max(0,target-actual);
+
+      if(!todayOff)dailyGoal+=dailyTarget;
+
+      
+const colors=['#a78bfa','#2dd4bf','#fb923c','#60a5fa','#f472b6','#facc15'];
+const color=colors[names.indexOf(name)%colors.length];
+const share=totalStaffWorkDays?workDays/totalStaffWorkDays:0;
+const goals=data.monthlyGoals||{};
+const sumKey=k=>personRows.reduce((s,x)=>s+Number(x[k]||0),0);
+const metrics=[
+  ['Başlangıç',Number(goals.goalPlates||0)*0.10,'start','🟣'],
+  ['K. Başlangıç',null,'kstart','🔵'],
+  ['Çorba',Number(goals.goalSoup||0),'soup','🥣'],
+  ['Tatlı',Number(goals.goalDessert||0),'dessert','🍰'],
+  ['İçecek',Number(goals.goalPlates||0)*0.25,'drink','🥤']
+];
+const metricHTML=metrics.map(([label,goal,key,emoji])=>{
+  const sold=sumKey(key);
+  const personalGoal=goal===null?null:Math.round(goal*share);
+  const rate=personalGoal?Math.round(sold/personalGoal*100):0;
+  return `
+    <div style="background:#29252d;border-radius:12px;padding:10px;min-width:0">
+      <div style="font-size:12px">${emoji} ${label}</div>
+      <div style="font-size:16px;font-weight:800;margin:5px 0;overflow-wrap:anywhere">
+        ${sold} ${personalGoal===null?'adet':'/ '+personalGoal}
+      </div>
+      <div style="height:7px;background:#49434b;border-radius:9px;overflow:hidden">
+        <div style="height:100%;width:${Math.min(100,rate)}%;background:${color}"></div>
+      </div>
+      <small>${personalGoal===null?'Satış adedi':rate+'% gerçekleşti'}</small>
+    </div>`;
+}).join('');
+
+cardsHTML+=`
+  <details style="border:1px solid ${color};border-radius:15px;padding:12px;margin-bottom:9px;background:#1d1a20;color:white">
+    <summary style="cursor:pointer;list-style:none">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:54px;height:54px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(${color} ${Math.min(100,pct)}%,#454049 0);color:white;font-weight:900">
+          ${pct}%
+        </div>
+        <div style="min-width:0;flex:1">
+          <strong style="font-size:17px">${escapeTM(name)}</strong>
+          <div style="font-size:12px;color:#c5bec9;margin-top:4px">
+            Bugün: ${moneyTM(todayActual)}
+          </div>
+          <div style="font-size:11px;color:${color};margin-top:4px">
+            ${todayOff?'BUGÜN İZİNLİ':'Detayları aç ▾'}
+          </div>
+        </div>
+      </div>
+    </summary>
+    <div style="margin-top:14px">
+      <div style="background:#29252d;padding:12px;border-radius:12px">
+        <div style="font-size:12px;color:${color}">💰 AYLIK CİRO</div>
+        <div style="font-size:20px;font-weight:900;overflow-wrap:anywhere">${moneyTM(actual)}</div>
+        <div style="font-size:12px;margin:7px 0;overflow-wrap:anywhere">
+          Hedef: ${moneyTM(target)}
+        </div>
+        <div style="height:9px;background:#49434b;border-radius:9px;overflow:hidden">
+          <div style="height:100%;width:${Math.min(100,pct)}%;background:${color}"></div>
+        </div>
+        <div style="font-size:12px;margin-top:8px">
+          Kalan: ${moneyTM(remaining)}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
+        ${metricHTML}
+      </div>
+      <p style="font-size:12px;margin-top:12px">
+        İzin: ${days[dayOff]} · Çalışma günü: ${workDays}
+      </p>
+      <label style="font-size:12px">Haftalık izin günü</label>
+<select data-dayoff-target="${escapeTM(key)}"
+style="width:100%;padding:10px;border-radius:10px">
+${days.map((day,i)=>`<option value="${i}" ${dayOff===i?'selected':''}>${day}</option>`).join('')}
+</select>
+      
+    </div>
+  </details>`;
+
+
+      dailyHTML+=`
+        <div class="row">
+          <span>${escapeTM(name)}</span>
+          <b>${todayOff?'İZİNLİ':moneyTM(dailyTarget)}</b>
+        </div>`;
+    });
+
+    document.getElementById('tmDailyGoal').textContent=moneyTM(dailyGoal);
+
+    document.getElementById('tmStaffCards').innerHTML=
+      cardsHTML||'<div class="empty">Henüz personel bulunmuyor.</div>';
+
+    document.getElementById('tmDailyList').innerHTML=
+      dailyHTML||'<div class="empty">Hedef dağılımı bulunmuyor.</div>';
+
+    document.querySelectorAll('[data-edit-target]').forEach(btn=>{
+      btn.onclick=()=>{
+        const config=data.staffTargets[btn.dataset.editTarget];
+        if(!config)return;
+        document.getElementById('tmName').value=config.name;
+        document.getElementById('tmMonthlyTarget').value=config.monthlyTarget;
+        document.getElementById('tmDayOff').value=config.dayOff;
+        document.getElementById('tmName').scrollIntoView({
+          behavior:'smooth',block:'center'
+        });
+      };
+    });
+   document.querySelectorAll('[data-dayoff-target]').forEach(select=>{
+  select.onchange=()=>{
+    const key=select.dataset.dayoffTarget;
+    if(!data.staffTargets[key])return;
+    data.staffTargets[key].dayOff=Number(select.value);
+    persist();
+    renderTargetManagement();
+  };
+});
+  };
+ 
+
+  function escapeTM(value){
+    return String(value||'').replace(/[&<>"']/g,c=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;',
+      '"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+    document.getElementById('tmSave').onclick=()=>{
+    const name=document.getElementById('tmName').value.trim();
+    const dayOff=Number(document.getElementById('tmDayOff').value);
+
+    if(!name){
+      alert('Personel adını girin.');
+      return;
+    }
+
+    data.staffTargets=data.staffTargets||{};
+    data.staffTargets[nameKey(name)]={
+      name,
+      dayOff
+    };
+
+    persist();
+    renderTargetManagement();
+
+    alert('Personel ve haftalık izin kaydedildi. Hedef otomatik hesaplanacak.');
+    document.getElementById('tmName').value='';
+    document.getElementById('tmMonthlyTarget').value='';
+  };
+})();
+</script>
+
+ <footer><b>Gizlilik ve kullanım:</b> Bu deneme sürümü verileri yalnızca açıldığı cihazın/tarayıcının yerel hafızasında tutar. İnternet bağlantısı olsa bile hiçbir veriyi sunucuya göndermez ve cihazlar arasında otomatik eşitleme yapmaz. Yedek dosyasıyla elle taşıma mümkündür. Cihazlar arası ortak kullanım henüz etkin değildir. Gerçek şirket/personel/ciro verilerini şirket onayı ve onaylı altyapı olmadan girmeyin. Gıda güvenliği kontrollerinde işletmenizin resmî prosedürlerini esas alın.</footer>
+</main>
+<script>
+const defaultChecks=["Pişirme alanındaki ürünlerin SKT kontrolü","Dolap sıcaklıklarının kontrolü","Çorbaların sıcaklık ve durum kontrolü","Peçete, sıvı sabun ve dezenfektan kontrolü","Mutfak ve servis alanı temizlik kontrolü","Ekipman ve çalışma alanı kontrolü","Soğuk oda ve depolama düzeni kontrolü","Personel hijyen ve kıyafet kontrolü","Açılış hazırlıklarının tamamlanması","Kapanış temizliği ve ekipman kontrolü"];
+const key='restaurant-manager-v1';
+let data=JSON.parse(localStorage.getItem(key)||'{}');
+data.checks=data.checks||{};data.expiry=data.expiry||[];data.stock=data.stock||[];
+data.checkItems=Array.isArray(data.checkItems)?data.checkItems:defaultChecks.slice();
+data.dailyInfo=data.dailyInfo||{};data.history=data.history||{};data.staff=Array.isArray(data.staff)?data.staff:[];
+data.checkDetails=data.checkDetails||{};
+ data.monthlyGoals=data.monthlyGoals||{};
+
+['goalRevenue','goalPlates','goalDessert','goalSoup'].forEach(id=>{
+ const el=document.getElementById(id);
+ if(el) el.value=data.monthlyGoals[id]||'';
+});
+document.getElementById('saveMonthlyGoals').onclick=()=>{
+ data.monthlyGoals={
+  goalRevenue:Number(document.getElementById('goalRevenue').value||0),
+  goalPlates:Number(document.getElementById('goalPlates').value||0),
+  goalDessert:Number(document.getElementById('goalDessert').value||0),
+  goalSoup:Number(document.getElementById('goalSoup').value||0)
+ };
+ persist();
+ alert('Aylık hedefler kaydedildi.');
+}; const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+function persist(){localStorage.setItem(key,JSON.stringify(data));render();}
+function daysUntil(date){return Math.ceil((new Date(date+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);}
+function renderChecks(){
+ const info=data.dailyInfo[today()]||{};
+ document.getElementById('responsible').value=info.responsible||'';
+ document.getElementById('dailyNotes').value=info.notes||'';
+ const list=document.getElementById('checkList');
+
+ list.innerHTML=data.checkItems.map((item,i)=>`<div class="row"><label><input type="checkbox" data-check="${i}" ${data.checks[today()]?.[i]?'checked':''}><span>${esc(item)}</span></label><button class="secondary" type="button" data-remove-check="${i}" aria-label="Bu maddeyi sil">Sil</button></div>`).join('') || '<div class="empty">Henüz kontrol maddesi yok. Yukarıdan yeni madde ekleyebilirsiniz.</div>';
+const detailDay=data.checkDetails[today()]||(data.checkDetails[today()]={});
+list.querySelectorAll('.row').forEach((row,i)=>{
+ const item=data.checkItems[i];
+ const saved=detailDay[item]||{note:'',photo:''};
+ const area=document.createElement('div');
+ area.style.width='100%';
+ area.innerHTML='<textarea rows="2" placeholder="Bu kontrol için not..."></textarea><input type="file" accept="image/*"><div></div>';
+ row.appendChild(area);
+ const note=area.querySelector('textarea');
+ const file=area.querySelector('input');
+ const preview=area.querySelector('div');
+ note.value=saved.note||'';
+ note.addEventListener('input',()=>{
+  detailDay[item]=detailDay[item]||{};
+  detailDay[item].note=note.value;
+  localStorage.setItem(key,JSON.stringify(data));
+ });
+ file.addEventListener('change',()=>{
+  const f=file.files[0];
+  if(!f)return;
+  if(f.size>1000000){alert('Fotoğraf 1 MB altında olmalı.');file.value='';return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   detailDay[item]=detailDay[item]||{};
+   detailDay[item].photo=reader.result;
+   localStorage.setItem(key,JSON.stringify(data));
+   preview.innerHTML='<img src="'+reader.result+'" style="max-width:140px;border-radius:8px">';
+  };
+  reader.readAsDataURL(f);
+ });
+ if(saved.photo)preview.innerHTML='<img src="'+saved.photo+'" style="max-width:140px;border-radius:8px">';
+});
+ list.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{data.checks[today()]=data.checks[today()]||{};data.checks[today()][el.dataset.check]=el.checked;localStorage.setItem(key,JSON.stringify(data));renderStats();}));
+ list.querySelectorAll('[data-remove-check]').forEach(el=>el.addEventListener('click',()=>{const i=Number(el.dataset.removeCheck);if(confirm('Bu kontrol maddesini listeden silmek istiyor musunuz?')){data.checkItems.splice(i,1);data.checks={};persist();}}));
+}
+function renderExpiry(){
+ const rows=document.getElementById('expiryRows');
+ rows.innerHTML=data.expiry.length?data.expiry.map((x,i)=>{let d=daysUntil(x.date),status=d<0?'Tarihi geçmiş':d===0?'Bugün':d<=3?`${d} gün kaldı`:'Normal';return `<tr><td>${esc(x.name)}</td><td>${x.date}</td><td>${esc(x.qty||'-')}</td><td>${status}</td><td><button class="secondary" onclick="removeItem('expiry',${i})">Sil</button></td></tr>`}).join(''):'<tr><td colspan="5" class="empty">Henüz ürün eklenmedi.</td></tr>';
+ const urgent=data.expiry.filter(x=>daysUntil(x.date)<=3).length;
+ document.getElementById('expiryNotice').innerHTML=urgent?`<div class="notice danger">${urgent} ürünün SKT tarihi geçmiş veya 3 gün içinde doluyor. Ürünleri kontrol edin ve işletme prosedürünü uygulayın.</div>`:'';
+}
+function renderStock(){
+ const rows=document.getElementById('stockRows');
+ rows.innerHTML=data.stock.length?data.stock.map((x,i)=>{
+ const low=Number(x.qty)<=Number(x.min);
+ return `<tr>
+ <td>${esc(x.name)}</td>
+ <td>${x.qty} ${esc(x.unit||'adet')}</td>
+ <td>${x.min} ${esc(x.unit||'adet')}</td>
+ <td>${low?'Minimum seviyede / altında':'Yeterli'}</td>
+ <td>
+ <button class="secondary" onclick="changeStock(${i},'in')">+ Ekle</button>
+ <button class="secondary" onclick="changeStock(${i},'out')">− Düş</button>
+ <button class="secondary" onclick="removeItem('stock',${i})">Sil</button>
+ </td></tr>`;
+ }).join(''):'<tr><td colspan="5" class="empty">Henüz stok eklenmedi.</td></tr>';
+ const low=data.stock.filter(x=>Number(x.qty)<=Number(x.min)).length;
+ document.getElementById('stockNotice').innerHTML=low?`<div class="notice">${low} ürün minimum stok seviyesinde veya altında.</div>`:'';
+ const history=data.stock.flatMap(x=>(x.movements||[]).map(m=>({...m,name:x.name})));
+ document.getElementById('stockMovementHistory').innerHTML=history.length?history.reverse().map(m=>`<div class="row">${esc(m.name)} — ${m.type==='in'?'Giriş':'Çıkış'}: ${m.amount} ${esc(m.unit)} | Kalan: ${m.after}</div>`).join(''):'Henüz stok hareketi yok.';
+}
+function changeStock(i,type){
+ const x=data.stock[i];
+ const amount=Number(prompt('İşlem miktarını girin ('+(x.unit||'adet')+')'));
+ if(!Number.isFinite(amount)||amount<=0)return;
+ const before=Number(x.qty);
+ if(type==='out'&&amount>before){alert('Stokta bu kadar ürün yok!');return;}
+ x.qty=type==='in'?before+amount:before-amount;
+ x.movements=x.movements||[];
+ x.movements.push({type,amount,before,after:x.qty,unit:x.unit||'adet',date:new Date().toISOString()});
+ persist();
+}
+ function renderStats(){
+ const done=Object.values(data.checks[today()]||{}).filter(Boolean).length;
+ document.getElementById('doneCount').textContent=`${done} / ${data.checkItems.length}`;
+ }
+
+ 
+function render(){
+ renderChecks();
+ renderExpiry();
+ renderStock();
+ renderStats();
+ renderDashboardVisual();
+  if(window.renderTargetManagement)window.renderTargetManagement();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+window.removeItem=(type,i)=>{if(confirm('Bu kaydı silmek istiyor musunuz?')){data[type].splice(i,1);persist();}};
+data.dailyProductNotes=data.dailyProductNotes||[];
+data.generalNotes=data.generalNotes||[];
+ function renderDailyProductNotes(){
+const products=['Domates','Portakal suyu','Havuç','Mantar','Limon','Nar ekşisi','Zeytinyağı','Zeytin','Ayçiçek yağı','Yeşillik','Mısır','Domates kurusu','Sufle','Tiramisu','Patates (7×79×18)','Sebze','Peynir çubukları','Ekmek','Hazırlanan makarna miktarı'];
+const saved=data.dailyProductNotes||[];
+document.getElementById('dailyProductRows').innerHTML=products.map((name,i)=>{
+const x=saved[i]||{};
+return `<tr><td>${name}</td><td><input type="number" min="0" step="any" data-product-qty="${i}" value="${x.qty||''}" placeholder="Miktar"></td><td><select data-product-unit="${i}">${['adet','paket','koli','kasa','kutu','kg','gram','litre','şişe'].map(u=>`<option ${x.unit===u?'selected':''}>${u}</option>`).join('')}</select></td><td><input type="time" data-product-time="${i}" value="${x.time||''}"></td></tr>`;
+}).join('');
+}
+function renderGeneralNotes(){
+document.getElementById('generalNotesList').innerHTML=(data.generalNotes||[]).map((n,i)=>`<div class="panel"><b>${esc(n.title)}</b><div class="sub">${esc(n.date||'')}</div><p>${esc(n.text)}</p>${n.photo?`<img src="${n.photo}" style="max-width:100%;max-height:300px;border-radius:12px;margin-top:8px">`:''}<button class="secondary" onclick="removeItem('generalNotes',${i})">Sil</button></div>`).join('');
+}
+document.getElementById('saveDailyProductNotes').onclick=()=>{
+data.dailyProductNotes=Array.from(document.querySelectorAll('[data-product-qty]')).map((el,i)=>({name:['Domates','Portakal suyu','Havuç','Mantar','Limon','Nar ekşisi','Zeytinyağı','Zeytin','Ayçiçek yağı','Yeşillik','Mısır','Domates kurusu','Sufle','Tiramisu','Patates (7×79×18)','Sebze','Peynir çubukları','Ekmek','Hazırlanan makarna miktarı'][i],qty:el.value,unit:document.querySelector(`[data-product-unit="${i}"]`).value,time:document.querySelector(`[data-product-time="${i}"]`).value}));
+renderDailyProductNotes();
+ localStorage.setItem(key,JSON.stringify(data));
+document.getElementById('dailyProductMsg').textContent='Günlük ürün notları kaydedildi.';
+};
+document.getElementById('saveGeneralNote').onclick=async()=>{
+ const photoInput=document.getElementById('generalNotePhoto');
+const file=photoInput.files[0];
+let photo='';
+if(file){
+photo=await new Promise(resolve=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(file);
+});
+}
+const title=document.getElementById('generalNoteTitle').value.trim();
+const text=document.getElementById('generalNoteText').value.trim();
+if(!title||!text){alert('Başlık ve açıklama girin.');return;}
+data.generalNotes.push({title,text,date:today(),photo});
+document.getElementById('generalNoteTitle').value='';
+document.getElementById('generalNoteText').value='';
+persist();
+renderGeneralNotes();
+};
+document.getElementById('dailyProductTab').onclick=()=>{
+document.getElementById('dailyProductNotes').classList.remove('hidden');
+document.getElementById('generalNotes').classList.add('hidden');
+document.getElementById('dailyProductTab').classList.add('active');
+document.getElementById('generalNotesTab').classList.remove('active');
+};
+document.getElementById('generalNotesTab').onclick=()=>{
+document.getElementById('generalNotes').classList.remove('hidden');
+document.getElementById('dailyProductNotes').classList.add('hidden');
+document.getElementById('generalNotesTab').classList.add('active');
+document.getElementById('dailyProductTab').classList.remove('active');
+};
+ document.getElementById('enableNoteNotifications').onclick=async()=>{
+if(!('Notification' in window)){alert('Bu tarayıcı bildirimleri desteklemiyor.');return;}
+const permission=await Notification.requestPermission();
+
+  alert(permission==='granted'?'Bildirim izni açıldı.':'Bildirim izni verilmedi.');
+};
+document.getElementById('printAllNotes').onclick=()=>{
+const products=document.querySelector('#dailyProductRows').closest('table').outerHTML;
+const general=document.getElementById('generalNotesList').innerHTML;
+const area=document.createElement('div');
+area.id='allNotesPrint';
+area.innerHTML='<h1>Günlük Ürün Notları</h1>'+products+'<h1>Genel Notlar</h1>'+general;
+const style=document.createElement('style');
+style.id='allNotesPrintStyle';
+style.textContent='@media print{body>*{visibility:hidden!important}#allNotesPrint,#allNotesPrint *{visibility:visible!important}#allNotesPrint{position:absolute;left:0;top:0;width:100%;padding:15px;background:white;color:black;font-family:Arial}#allNotesPrint table{width:100%;border-collapse:collapse}#allNotesPrint td,#allNotesPrint th{border:1px solid #999;padding:7px;text-align:left}#allNotesPrint img{max-width:220px;max-height:160px}}';
+document.body.appendChild(area);
+document.head.appendChild(style);
+window.print();
+window.addEventListener('afterprint',()=>{
+area.remove();
+style.remove();
+},{once:true});
+};
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','checks','expiry','stock','staff','reports','history','handover','minutes','notes'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='history')renderHistory();if(b.dataset.tab==='staff')renderStaff();if(b.dataset.tab==='reports')renderSalesReport();if(b.dataset.tab==='notes'){renderDailyProductNotes();renderGeneralNotes();}}));
+ document.querySelectorAll('[data-tab="dashboard"]').forEach(b=>b.addEventListener('click',renderDashboardVisual));
+ document.getElementById('addExpiry').onclick=()=>{let name=expName.value.trim(),date=expDate.value;if(!name||!date){alert('Ürün adı ve SKT girin.');return;}data.expiry.push({name,date,qty:expQty.value.trim()});expName.value='';expDate.value='';expQty.value='';persist();};
+document.getElementById('addStock').onclick=()=>{
+ const name=document.getElementById('stockName').value.trim();
+ const qty=document.getElementById('stockQty').value;
+ const min=document.getElementById('stockMin').value;
+ const unit=document.getElementById('stockUnit').value;
+ if(!name||qty===''||min===''){alert('Ürün adı ve miktarları girin.');return;}
+ if(!Number.isFinite(Number(qty))||!Number.isFinite(Number(min))||Number(qty)<0||Number(min)<0){alert('Geçerli miktar girin.');return;}
+ const amount=Number(qty);
+ data.stock.push({name,qty:amount,min:Number(min),unit,movements:amount>0?[{type:'in',amount,before:0,after:amount,unit,date:new Date().toISOString()}]:[]});
+ document.getElementById('stockName').value='';
+ document.getElementById('stockQty').value='';
+ document.getElementById('stockMin').value='';
+ persist();
+};
+document.getElementById('addCheck').onclick=()=>{const input=document.getElementById('newCheck');const value=input.value.trim();if(!value){alert('Lütfen bir kontrol maddesi yazın.');return;}if(data.checkItems.some(x=>x.toLocaleLowerCase('tr-TR')===value.toLocaleLowerCase('tr-TR'))){alert('Bu madde zaten listede var.');return;}data.checkItems.push(value);input.value='';persist();};
+document.getElementById('newCheck').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addCheck').click();});
+document.getElementById('resetChecks').onclick=()=>{if(confirm('Bugünkü işaretleri sıfırlamak istiyor musunuz?')){delete data.checks[today()];persist();}};
+function snapshotToday(){
+ const date=today();
+ const info={responsible:document.getElementById('responsible').value.trim(),notes:document.getElementById('dailyNotes').value.trim()};
+ data.dailyInfo[date]=info;
+ data.history[date]={
+  date,savedAt:new Date().toISOString(),responsible:info.responsible,notes:info.notes,
+  checks:data.checkItems.map((name,i)=>({name,ok:!!data.checks[date]?.[i]})),
+  expiry:data.expiry.map(x=>({...x})),stock:data.stock.map(x=>({...x}))
+ };
+ localStorage.setItem(key,JSON.stringify(data));
+}
+function saveDailyInfo(){snapshotToday();}
+function fmtDate(date){return date?date.split('-').reverse().join('.'):'-';}
+function renderHistory(){
+ const dates=Object.keys(data.history||{}).sort((a,b)=>b.localeCompare(a));
+ const select=document.getElementById('historyDate'),old=select.value;
+ select.innerHTML='<option value="">Kayıtlı gün seçin</option>'+dates.map(d=>`<option value="${d}">${fmtDate(d)}</option>`).join('');
+ if(dates.includes(old))select.value=old;
+ const list=document.getElementById('historyList');
+ list.innerHTML=dates.length?`<div class="tablewrap"><table><thead><tr><th>Tarih</th><th>Kontrolü yapan</th><th>Tamamlanan</th><th>Eksik</th><th></th></tr></thead><tbody>${dates.map(d=>{const h=data.history[d],done=(h.checks||[]).filter(x=>x.ok).length,total=(h.checks||[]).length;return `<tr><td>${fmtDate(d)}</td><td>${esc(h.responsible||'Belirtilmedi')}</td><td>${done}/${total}</td><td>${total-done}</td><td><button class="secondary" data-open-history="${d}">Görüntüle</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Henüz geçmiş kaydı yok. Günlük kontrolü tamamladıktan sonra “Bugünkü kontrolü kaydet” düğmesine basın.</div>';
+ list.querySelectorAll('[data-open-history]').forEach(btn=>btn.addEventListener('click',()=>{select.value=btn.dataset.openHistory;showHistory(btn.dataset.openHistory);}));
+}
+function showHistory(date){
+ const h=data.history[date],detail=document.getElementById('historyDetail');
+ if(!h){detail.innerHTML='<div class="empty">Bu tarihe ait kayıt bulunamadı.</div>';return;}
+ const checks=h.checks||[],done=checks.filter(x=>x.ok).length,missing=checks.length-done;
+ detail.innerHTML=`<div class="panel" style="margin-top:14px;background:#fff9fc">
+  <h2>${fmtDate(date)} tarihli kayıt</h2>
+  <p class="sub">Kontrolü yapan: <b>${esc(h.responsible||'Belirtilmedi')}</b> · Kaydedilme: ${h.savedAt?new Date(h.savedAt).toLocaleString('tr-TR'):'-'}</p>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+   <div class="stat"><span>Tamamlandı</span><strong>${done}</strong></div><div class="stat"><span>Eksik</span><strong>${missing}</strong></div><div class="stat"><span>Toplam</span><strong>${checks.length}</strong></div>
+  </div>
+  <h3>Kontrol maddeleri</h3><div class="tablewrap"><table><thead><tr><th>Kontrol</th><th>Durum</th></tr></thead><tbody>${checks.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.ok?'Tamamlandı':'Eksik'}</td></tr>`).join('')||'<tr><td colspan="2">Kayıt yok</td></tr>'}</tbody></table></div>
+  <h3 style="margin-top:16px">Günlük açıklamalar</h3><div class="notes">${esc(h.notes||'Açıklama girilmedi.').replace(/\n/g,'<br>')}</div>
+  <h3 style="margin-top:16px">O günün SKT kayıtları</h3><div class="tablewrap"><table><thead><tr><th>Ürün</th><th>SKT</th><th>Miktar</th></tr></thead><tbody>${(h.expiry||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.date)}</td><td>${esc(x.qty||'-')}</td></tr>`).join('')||'<tr><td colspan="3">Kayıt yok</td></tr>'}</tbody></table></div>
+  <h3 style="margin-top:16px">O günün stok durumu</h3><div class="tablewrap"><table><thead><tr><th>Ürün</th><th>Mevcut</th><th>Minimum</th><th>Durum</th></tr></thead><tbody>${(h.stock||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.qty)}</td><td>${esc(x.min)}</td><td>${Number(x.qty)<=Number(x.min)?'Minimum seviyede / altında':'Yeterli'}</td></tr>`).join('')||'<tr><td colspan="4">Kayıt yok</td></tr>'}</tbody></table></div>
+  <div class="actions"><button class="primary" id="printOldReport">Bu günün A4 raporunu oluştur</button></div>
+ </div>`;
+ document.getElementById('printOldReport').onclick=()=>makeReport(h);
+}
+function makeReport(h){
+ const date=h.date||today();
+ const checks=h.checks||[];
+ const done=checks.filter(x=>x.ok).length;
+ const missing=checks.length-done;
+ const detailDay=data.checkDetails[date]||{};
+
+ const checkRows=checks.map(x=>{
+  const detail=detailDay[x.name]||{};
+  const note=esc(detail.note||'Not girilmedi.');
+  const photo=detail.photo?
+   `<div style="margin:8px 0"><img src="${detail.photo}" style="max-width:220px;max-height:180px;object-fit:contain"></div>`:'';
+  return `<tr><td>${esc(x.name)}</td><td>${x.ok?'Tamamlandı':'Eksik'}</td><td>${note}${photo}</td></tr>`;
+ }).join('');
+
+ const expRows=(h.expiry||[]).map(x=>{
+  const d=daysUntil(x.date);
+  return `<tr><td>${esc(x.name)}</td><td>${esc(x.date)}</td><td>${esc(x.qty||'-')}</td><td>${d<0?'Tarihi geçmiş':d===0?'Bugün':d+' gün kaldı'}</td></tr>`;
+ }).join('');
+
+ const stockRows=(h.stock||[]).map(x=>
+  `<tr><td>${esc(x.name)}</td><td>${esc(x.qty)}</td><td>${esc(x.min)}</td><td>${Number(x.qty)<=Number(x.min)?'Sipariş kontrolü gerekli':'Yeterli'}</td></tr>`
+ ).join('');
+
+ const report=document.getElementById('printReport');
+ report.innerHTML=`<div class="report-head">
+ <h1>TAVUK DÜNYASI · RESTORAN GÜNLÜK RAPORU</h1>
+ <p>GÜNLÜK OPERASYON VE KONTROL FORMU</p></div>
+ <div class="report-meta"><span><b>Tarih:</b> ${fmtDate(date)}</span><span><b>Kontrolü yapan:</b> ${esc(h.responsible||'Belirtilmedi')}</span></div>
+ <h3>1. Günlük kontroller, notlar ve fotoğraflar</h3>
+ <table><thead><tr><th>Kontrol maddesi</th><th>Durum</th><th>Açıklama ve fotoğraf</th></tr></thead><tbody>${checkRows||'<tr><td colspan="3">Kontrol maddesi bulunmuyor.</td></tr>'}</tbody></table>
+ <p><b>Özet:</b> ${done} tamamlandı · ${missing} eksik · Toplam ${checks.length} madde</p>
+ <h3>2. Günlük açıklamalar ve yapılan işlemler</h3>
+ <div class="notes">${esc(h.notes||'Açıklama girilmedi.').replace(/\n/g,'<br>')}</div>
+ <h3>3. SKT takip kayıtları</h3>
+ <table><thead><tr><th>Ürün</th><th>SKT</th><th>Miktar</th><th>Durum</th></tr></thead><tbody>${expRows||'<tr><td colspan="4">SKT kaydı yok.</td></tr>'}</tbody></table>
+ <h3>4. Stok durumu</h3>
+ <table><thead><tr><th>Ürün</th><th>Mevcut</th><th>Minimum</th><th>Durum</th></tr></thead><tbody>${stockRows||'<tr><td colspan="4">Stok kaydı yok.</td></tr>'}</tbody></table>
+ <div class="signatures"><div>Kontrolü yapan imza</div><div>Müdür imza</div></div>
+ <p class="report-foot">Bu rapor, seçilen tarihte kaydedilmiş günlük kayıtlar esas alınarak oluşturulmuştur.</p>`;
+ report.classList.remove('hidden');
+ window.print();
+}
+
+document.getElementById('viewHistory').onclick=()=>{const d=document.getElementById('historyDate').value;if(!d){alert('Lütfen görüntülemek için bir tarih seçin.');return;}showHistory(d);};
+document.getElementById('makeReport').onclick=()=>{snapshotToday();makeReport(data.history[today()]);};
+document.getElementById('saveChecks').onclick=()=>{snapshotToday();document.getElementById('checkMsg').textContent='Bugünkü kontrol, açıklamalar, SKT ve stok durumu bu cihazda geçmiş kaydı olarak saklandı.';};
+// VARDIYA DEVIR TESLIM KAYIT SISTEMI
+data.handovers = Array.isArray(data.handovers) ? data.handovers : [];
+
+document.getElementById('saveHandover').onclick = function() {
+ const val = id => document.getElementById(id).value.trim();
+
+ const kayit = {
+  tarih: today(),
+  devreden: val('handoverFrom'),
+  devralan: val('handoverTo'),
+  onemli: val('handoverImportant'),
+  kasa: val('handoverCashStatus'),
+  kasaNot: val('handoverCashNote'),
+  isler: val('handoverTasks'),
+  temizlik: val('handoverCleaning'),
+  ekipman: val('handoverEquipment'),
+  diger: val('handoverOther')
+ };
+
+ if (!kayit.onemli && !kayit.kasaNot && !kayit.isler && !kayit.temizlik && !kayit.ekipman && !kayit.diger) {
+  alert('Lütfen en az bir açıklama girin.');
+  return;
+ }
+
+ data.handovers.push(kayit);
+ persist();
+
+ document.getElementById('handoverMsg').textContent = 'Devir teslim başarıyla kaydedildi.';
+
+ alert('Devir teslim kaydedildi.');
+};
+// TUTANAK KAYIT SİSTEMİ
+data.minutes = Array.isArray(data.minutes) ? data.minutes : [];
+
+document.getElementById('saveMinute').onclick = function() {
+  const kayit = {
+    tarih: document.getElementById('minuteDate').value,
+    saat: document.getElementById('minuteTime').value,
+    duzenleyen: document.getElementById('minuteAuthor').value.trim(),
+    personel: document.getElementById('minutePeople').value.trim(),
+    konu: document.getElementById('minuteTitle').value.trim(),
+    aciklama: document.getElementById('minuteDescription').value.trim(),
+    aksiyon: document.getElementById('minuteAction').value.trim()
+  };
+
+  if (!kayit.tarih || !kayit.konu || !kayit.aciklama) {
+    alert('Lütfen tarih, konu ve olay açıklamasını doldurun.');
+    return;
+  }
+
+  data.minutes.push(kayit);
+  persist();
+
+  document.getElementById('minuteMsg').textContent =
+    'Tutanak başarıyla kaydedildi.';
+
+  alert('Tutanak kaydedildi.');
+};
+
+document.getElementById('printMinute').onclick = function() {
+  const v = id => document.getElementById(id).value.trim();
+
+  const tarih = v('minuteDate');
+  const konu = v('minuteTitle');
+  const aciklama = v('minuteDescription');
+
+  if (!tarih || !konu || !aciklama) {
+    alert('Önce tarih, konu ve açıklamayı doldurun.');
+    return;
+  }
+
+  const rapor = document.getElementById('printReport');
+
+  rapor.innerHTML = `
+    <h1>TAVUK DÜNYASI</h1>
+    <h2>OLAY / PERSONEL TUTANAĞI</h2>
+    <p><b>Tarih:</b> ${esc(tarih)}</p>
+    <p><b>Saat:</b> ${esc(v('minuteTime'))}</p>
+    <p><b>Düzenleyen:</b> ${esc(v('minuteAuthor'))}</p>
+    <p><b>İlgili personel:</b> ${esc(v('minutePeople'))}</p>
+    <p><b>Konu:</b> ${esc(konu)}</p>
+    <h3>Olayın açıklaması</h3>
+    <p>${esc(aciklama)}</p>
+    <h3>Alınan aksiyon / sonuç</h3>
+    <p>${esc(v('minuteAction'))}</p>
+    <br><br>
+    <p>Personel imzası: ........................</p>
+    <p>Yönetici imzası: ........................</p>
+  `;
+
+  rapor.classList.remove('hidden');
+  window.print();
+  setTimeout(() => rapor.classList.add('hidden'), 1500);
+};
+ // Yerel yedekleme: dosya kullanıcı cihazında oluşturulur; hiçbir sunucuya gönderilmez.
+document.getElementById('backupExport').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='akilli-restoran-yedek-'+today()+'.json';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('backupImportBtn').addEventListener('click',()=>document.getElementById('backupFile').click());
+document.getElementById('backupFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const incoming=JSON.parse(reader.result);if(!incoming||!Array.isArray(incoming.checkItems)||!incoming.checks||!Array.isArray(incoming.expiry)||!Array.isArray(incoming.stock)||!incoming.history)throw new Error('Geçersiz yedek');if(confirm('Bu cihazdaki mevcut kayıtlar, seçtiğiniz yedekle değiştirilsin mi?')){data=incoming;persist();alert('Yedek bu cihaza geri yüklendi.');}}catch(err){alert('Dosya geçerli bir Akıllı Restoran yedeği değil.');}e.target.value='';};reader.readAsText(file);
+});
+
+ 
+
+function money(v){return Number(v||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2});}
+
+function renderDashboard(){
+ const t=today(), month=t.slice(0,7);
+ const todayRows=data.staff.filter(x=>x.date===t);
+ const monthRows=data.staff.filter(x=>x.date&&x.date.slice(0,7)===month);
+ const sum=(rows,k)=>rows.reduce((a,x)=>a+Number(x[k]||0),0);
+ const rev=sum(todayRows,'revenue'),target=sum(todayRows,'target'),monthRev=sum(monthRows,'revenue');
+ const units=rows=>rows.reduce((a,x)=>a+['start','kstart','soup','dessert','drink'].reduce((n,k)=>n+Number(x[k]||0),0),0);
+ const best=[...todayRows].sort((a,b)=>Number(b.revenue)-Number(a.revenue))[0];
+ document.getElementById('dashTodayRevenue').textContent=money(rev);
+ document.getElementById('dashTodayUnits').textContent=units(todayRows).toLocaleString('tr-TR');
+ document.getElementById('dashTodayTarget').textContent=money(target);
+ document.getElementById('dashTodayRate').textContent=target>0?Math.round(rev/target*100)+'%':'-%';
+ document.getElementById('dashMonthRevenue').textContent=money(monthRev);
+ 
+ const labels=[['Başlangıç','start'],['K. Başlangıç','kstart'],['Çorba','soup'],['Tatlı','dessert'],['Ferahlatan içecek','drink']];
+ document.getElementById('dashProductTotals').innerHTML=labels.map(([label,key])=>`<tr><td>${label}</td><td>${sum(todayRows,key)}</td><td>${sum(monthRows,key)}</td></tr>`).join('');
+}
+
+
+function renderDashboardVisual(){
+ const now=new Date();
+ const t=today();
+ const month=t.slice(0,7);
+ const rows=data.staff.filter(x=>x.date===t);
+ const monthRows=data.staff.filter(x=>x.date&&x.date.slice(0,7)===month);
+
+ const sum=(arr,k)=>arr.reduce((a,x)=>a+Number(x[k]||0),0);
+ const units=arr=>arr.reduce((a,x)=>a+['start','kstart','soup','dessert','drink'].reduce((n,k)=>n+Number(x[k]||0),0),0);
+
+ const rev=sum(rows,'revenue');
+ const target=sum(rows,'target');
+ const rate=target?Math.round(rev/target*100):0;
+
+ document.getElementById('dashTodayRevenue').textContent=money(rev);
+ document.getElementById('dashTodayTarget').textContent=money(target);
+ document.getElementById('dashTodayRate').textContent=target?rate+'%':'-%';
+ document.getElementById('dashTodayUnits').textContent=units(rows).toLocaleString('tr-TR');
+ document.getElementById('dashMonthRevenue').textContent=money(sum(monthRows,'revenue'));
+
+ // AYLIK CIRO - ALAN GRAFIGI
+ const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ const daily=[];
+ for(let d=1;d<=days;d++){
+  const key=month+'-'+String(d).padStart(2,'0');
+  daily.push({day:d,value:sum(data.staff.filter(x=>x.date===key),'revenue')});
+ }
+ const maxRev=Math.max(1,...daily.map(x=>x.value));
+ const W=600,H=220,L=48,R=12,T=15,B=30;
+ const pts=daily.map((x,i)=>{
+  const px=L+i*(W-L-R)/(days-1);
+  const py=T+(H-T-B)*(1-x.value/maxRev);
+  return {x:px,y:py,day:x.day,value:x.value};
+ });
+ const line=pts.map(p=>p.x+','+p.y).join(' ');
+ const area='M '+L+','+(H-B)+' L '+pts.map(p=>p.x+','+p.y).join(' L ')+' L '+(W-R)+','+(H-B)+' Z';
+ const ticks=[0,.25,.5,.75,1].map(v=>{
+  const y=T+(H-T-B)*(1-v);
+  return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#65427d" opacity=".55"/>'+
+  '<text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" fill="#c4b5d0" font-size="10">'+Math.round(maxRev*v/1000)+'B</text>';
+ }).join('');
+ const dayLabels=pts.filter(p=>p.day===1||p.day%5===0||p.day===days).map(p=>
+  '<text x="'+p.x+'" y="'+(H-8)+'" text-anchor="middle" fill="#d8c6e8" font-size="11">'+p.day+'</text>'
+ ).join('');
+ document.getElementById('dashRevenueChart').innerHTML=
+ '<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:#d8c6e8;font-size:12px"><b>'+now.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})+'</b><strong>'+money(sum(monthRows,'revenue'))+'</strong></div>'+
+ '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;overflow:visible">'+
+ '<defs><linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e879f9" stop-opacity=".8"/><stop offset="100%" stop-color="#9333ea" stop-opacity=".04"/></linearGradient></defs>'+
+ ticks+'<path d="'+area+'" fill="url(#revenueFill)"/>'+
+ '<polyline points="'+line+'" fill="none" stroke="#e879f9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+
+ pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#fff" stroke="#d946ef" stroke-width="2"><title>'+p.day+'. gün: '+money(p.value)+'</title></circle>').join('')+
+ dayLabels+'</svg>';
+
+ // SATIS DAGILIMI - HALKA GRAFIK
+ const labels=[['Başlangıç','start','#a855f7'],['K. Başlangıç','kstart','#3b82f6'],['Çorba','soup','#f59e0b'],['Tatlı','dessert','#ec4899'],['İçecek','drink','#10b981']];
+ const products=labels.map(([name,key,color])=>({name,value:sum(rows,key),color}));
+ const totalProducts=products.reduce((a,x)=>a+x.value,0);
+ let angle=0;
+ const gradient=products.map(x=>{
+  const start=angle;
+  angle+=totalProducts?x.value/totalProducts*360:0;
+  return x.color+' '+start+'deg '+angle+'deg';
+ }).join(',');
+ document.getElementById('dashSalesDistribution').innerHTML=
+ '<div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 0">'+
+ '<div style="width:145px;height:145px;border-radius:50%;background:'+ (totalProducts?'conic-gradient('+gradient+')':'#49345f') +';display:grid;place-items:center;flex-shrink:0">'+
+ '<div style="width:82px;height:82px;border-radius:50%;background:#21132f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white"><b style="font-size:21px">'+totalProducts.toLocaleString('tr-TR')+'</b><small>Toplam</small></div></div>'+
+ '<div style="flex:1;min-width:120px">'+products.map(x=>
+ '<div style="display:flex;justify-content:space-between;gap:5px;margin:9px 0;font-size:11px;color:#eee"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:'+x.color+';margin-right:5px"></i>'+x.name+'</span><b>'+x.value+'</b></div>'
+ ).join('')+'</div></div>';
+
+ // URUN SATISLARI - RENKLI SUTUN GRAFIGI
+ const productLabels=[['Başlangıç','start','#c026d3'],['K. Başlangıç','kstart','#8b5cf6'],['Çorba','soup','#f59e0b'],['Tatlı','dessert','#ec4899'],['İçecek','drink','#06b6d4']];
+ const productData=productLabels.map(([name,key,color])=>({name,value:sum(rows,key),color})).sort((a,b)=>b.value-a.value);
+ const maxProduct=Math.max(1,...productData.map(x=>x.value));
+ document.getElementById('dashProductChart').innerHTML=
+ '<div style="height:220px;display:flex;align-items:flex-end;justify-content:space-around;gap:8px;padding:12px 3px 0;border-bottom:1px solid #76508d">'+
+ productData.map(x=>
+ '<div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px">'+
+ '<b style="font-size:12px;color:#fff">'+x.value+'</b>'+
+ '<div style="width:min(100%,48px);height:'+Math.max(3,x.value/maxProduct*145)+'px;max-height:145px;background:linear-gradient(180deg,'+x.color+',#4c1d95);border-radius:9px 9px 3px 3px;box-shadow:0 0 12px '+x.color+'66"></div>'+
+ '<small style="font-size:10px;color:#e9d5ff;text-align:center">'+x.name+'</small></div>'
+ ).join('')+'</div>';
+
+ // PERSONEL - BUTUN ISIMLERLE PODIUM
+ const people={};
+ rows.forEach(x=>{
+  const name=x.name||'İsimsiz';
+  people[name]=(people[name]||0)+Number(x.revenue||0);
+ });
+ const ranking=Object.entries(people).sort((a,b)=>b[1]-a[1]);
+ const podiumColors=['#fbbf24','#c4b5fd','#fb923c'];
+ const medals=['👑','🥈','🥉'];
+ document.getElementById('dashStaffRanking').innerHTML=ranking.length?
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;padding:8px 0">'+
+ ranking.map((x,i)=>{
+  const color=podiumColors[i]||'#a855f7';
+  const medal=medals[i]||'🏅';
+  return '<div style="min-width:0;text-align:center;padding:13px 6px;border:1px solid '+color+'88;border-radius:14px;background:linear-gradient(160deg,#302044,#171124);box-shadow:0 0 12px '+color+'22">'+
+  '<div style="font-size:25px">'+medal+'</div>'+
+  '<div style="font-size:12px;color:'+color+';font-weight:800">'+(i+1)+'. SIRA</div>'+
+  '<div style="font-size:14px;font-weight:800;color:white;margin:7px 0;overflow-wrap:anywhere">'+esc(x[0])+'</div>'+
+  '<div style="font-size:12px;color:#e9d5ff;font-weight:700">'+money(x[1])+'</div>'+
+  '</div>';
+ }).join('')+'</div>':'Henüz bugünkü personel kaydı yok.';
+
+ // STOK - RENKLI KOMPAKT KARTLAR
+ const stockItems=[...(data.stock||[])].sort((a,b)=>{
+  const la=Number(a.qty||0)<=Number(a.min||0);
+  const lb=Number(b.qty||0)<=Number(b.min||0);
+  return Number(lb)-Number(la);
+ });
+ document.getElementById('dashStockCards').innerHTML=stockItems.length?
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px">'+
+ stockItems.map(x=>{
+  const qty=Number(x.qty)||0;
+  const min=Number(x.min)||0;
+  const low=qty<=min;
+  const color=low?'#fb7185':'#34d399';
+  return '<div style="padding:12px;border:1px solid '+color+'88;border-radius:13px;background:linear-gradient(145deg,#291b3b,#171124);min-width:0">'+
+  '<div style="font-size:13px;font-weight:700;color:#fff;overflow-wrap:anywhere">'+esc(x.name)+'</div>'+
+  '<div style="font-size:19px;font-weight:800;color:'+color+';margin:7px 0">'+qty+' <small style="font-size:11px">'+esc(x.unit||'adet')+'</small></div>'+
+  '<small style="color:'+color+'">'+(low?'⚠ Kritik stok':'✓ Stok yeterli')+'</small></div>';
+ }).join('')+'</div>':'Henüz stok kaydı yok.';
+  // YENI AYRI AYRI SATIS GRAFIKLERI
+  const monthTotal=arr=>arr.reduce((s,x)=>s+Number(x||0),0);
+  const metrics=[
+    ['Başlangıç','start','#b45cff','dashStartChart'],
+    ['K. Başlangıç','kstart','#438cff','dashKStartChart'],
+    ['İçecek','drink','#10c99a','dashDrinkChart'],
+    ['Tatlı','dessert','#ff55a5','dashDessertChart'],
+    ['Çorba','soup','#ffad32','dashSoupChart']
+  ];
+  const plateTotal=monthRows.reduce((s,x)=>s+units([x]),0);
+  const colors=['#f7bd55','#b45cff','#438cff','#10c99a','#ff55a5','#ffad32'];
+
+  function miniVisual(value,total,color,label){
+    const pct=total?Math.round(value/total*100):0;
+    const circumference=251;
+    const dash=circumference*pct/100;
+    return '<div style="display:flex;align-items:center;gap:12px;padding:8px 0">'+
+      '<svg viewBox="0 0 100 100" width="105" height="105">'+
+      '<circle cx="50" cy="50" r="40" fill="none" stroke="#44334f" stroke-width="11"/>'+
+      '<circle cx="50" cy="50" r="40" fill="none" stroke="'+color+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+dash+' '+circumference+'" transform="rotate(-90 50 50)"/>'+
+      '<text x="50" y="47" text-anchor="middle" fill="white" font-size="19" font-weight="bold">'+pct+'%</text>'+
+      '<text x="50" y="62" text-anchor="middle" fill="#d8c6e8" font-size="8">PAY</text></svg>'+
+      '<div><div style="font-size:25px;font-weight:900;color:'+color+'">'+value.toLocaleString('tr-TR')+'</div>'+
+      '<small style="color:#d8c6e8">Bu ay gerçekleşen</small><br>'+
+      '<small style="color:#a99ab8">'+label+'</small></div></div>';
+  }
+
+  document.getElementById('dashPlateChart').innerHTML=
+    '<div style="text-align:center;padding:12px">'+
+    '<div style="font-size:34px;font-weight:900;color:#f7bd55">'+plateTotal.toLocaleString('tr-TR')+'</div>'+
+    '<div style="color:#d8c6e8">Bu ay toplam ürün adedi</div>'+
+    '<div style="height:9px;border-radius:20px;background:#44334f;margin-top:14px;overflow:hidden">'+
+    '<div style="height:100%;width:100%;background:linear-gradient(90deg,#f7bd55,#ff8c42);border-radius:20px"></div></div>'+
+    
+
+  metrics.forEach(([label,key,color,id])=>{
+    const value=monthTotal(monthRows.map(x=>x[key]));
+    const pct=plateTotal?Math.round(value/plateTotal*100):0;
+    document.getElementById(id).innerHTML=miniVisual(value,plateTotal,color,'%'+pct+' toplam satış içindeki payı');
+  });            
+}
+
+
+
+ function renderStaff(){
+ const date=document.getElementById('staffFilterDate').value;
+ const name=document.getElementById('staffFilterName').value.trim().toLocaleLowerCase('tr-TR');
+ const rows=data.staff.filter(x=>(!date||x.date===date)&&(!name||x.name.toLocaleLowerCase('tr-TR').includes(name))).sort((a,b)=>b.date.localeCompare(a.date)||Number(b.revenue)-Number(a.revenue));
+ const totalRevenue=rows.reduce((s,x)=>s+Number(x.revenue||0),0), totalTarget=rows.reduce((s,x)=>s+Number(x.target||0),0);
+ const totalPlates=rows.reduce((s,x)=>s+['start','kstart','soup','dessert','drink'].reduce((n,k)=>n+Number(x[k]||0),0),0);
+ document.getElementById('staffSummary').innerHTML=`<div class="stat"><span>Toplam ciro</span><strong>${money(totalRevenue)}</strong></div><div class="stat"><span>Toplam hedef</span><strong>${money(totalTarget)}</strong></div><div class="stat"><span>Ürün adedi</span><strong>${totalPlates}</strong></div>`;
+ document.getElementById('staffRows').innerHTML=rows.length?rows.map((x,i)=>`<tr><td>${i+1}</td><td>${fmtDate(x.date)}</td><td>${esc(x.name)}</td><td>${x.start}</td><td>${x.kstart}</td><td>${x.soup}</td><td>${x.dessert}</td><td>${x.drink}</td><td>${money(x.revenue)}</td><td>${money(x.target)}</td><td>${x.target>0?Math.round(x.revenue/x.target*100)+'%':'-'}</td><td><button class="secondary" onclick="deleteStaff('${x.id}')">Sil</button></td></tr>`).join(''):'<tr><td colspan="12" class="empty">Henüz personel satış kaydı yok.</td></tr>';
+}
+window.deleteStaff=id=>{if(confirm('Bu personel satış kaydını silmek istiyor musunuz?')){data.staff=data.staff.filter(x=>x.id!==id);persist();renderStaff();}};
+document.getElementById('saveStaff').onclick=()=>{
+ const date=document.getElementById('staffDate').value||today(),name=document.getElementById('staffName').value.trim();
+ if(!name){alert('Personel ismini girin.');return;}
+ const val=id=>Number(document.getElementById(id).value||0);
+ const record={id:date+'_'+name.toLocaleLowerCase('tr-TR'),date,name,start:val('staffStart'),kstart:val('staffKStart'),soup:val('staffSoup'),dessert:val('staffDessert'),drink:val('staffDrink'),revenue:val('staffRevenue'),target:val('staffTarget')};
+ const ix=data.staff.findIndex(x=>x.id===record.id);
+ if(ix>=0)data.staff[ix]=record;else data.staff.push(record);
+ ['staffName','staffStart','staffKStart','staffSoup','staffDessert','staffDrink','staffRevenue','staffTarget'].forEach(id=>document.getElementById(id).value='');
+ persist();renderStaff();alert('Personel satış kaydı bu cihaza kaydedildi.');
+};
+
+function parseCSV(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++;}else if(c==='"'){quoted=!quoted;}else if((c===';'||c===',')&&!quoted){row.push(field);field='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];field='';}else field+=c;}
+ row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);return rows;
+}
+function normHead(v){return String(v||'').trim().toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');}
+function parseNum(v){let x=String(v??'').trim().replace(/₺/g,'').replace(/\s/g,'');if(!x)return 0;if(x.includes(',')&&x.includes('.'))x=x.lastIndexOf(',')>x.lastIndexOf('.')?x.replace(/\./g,'').replace(',','.'):x.replace(/,/g,'');else if(x.includes(','))x=x.replace(',','.');const n=Number(x);return Number.isFinite(n)?n:0;}
+document.getElementById('staffImportBtn').onclick=()=>document.getElementById('staffImportFile').click();
+document.getElementById('staffTemplate').onclick=()=>{const rows=[['Tarih','Personel','Başlangıç','K.Başlangıç','Çorba','Tatlı','Ferahlatan içecek','Genel ciro','Hedef'],[today(),'Örnek Personel',10,2,3,1,5,1250.50,1500]];if(window.XLSX){const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Personel Satışları');XLSX.writeFile(wb,'personel-satis-sablonu.xlsx');}else{const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='personel-satis-sablonu.csv';a.click();URL.revokeObjectURL(u);alert('Excel kütüphanesi yüklenemedi; CSV şablonu indirildi.');}};
+document.getElementById('staffImportFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const isExcel=/\.xlsx?$/i.test(file.name);if(isExcel&&!window.XLSX){alert('Excel dosyasını okuyabilmek için internet bağlantısı gerekli. Sayfayı yenileyip tekrar deneyin veya CSV dosyası seçin.');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{try{let rows;if(isExcel){const wb=XLSX.read(reader.result,{type:'array',cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});}else{rows=parseCSV(String(reader.result||'').replace(/^\uFEFF/,''));}if(rows.length<2)throw new Error('Dosyada aktarılacak satır yok.');const headers=rows[0].map(normHead);const aliases={date:['tarih','satis tarihi'],name:['personel','personel adi','adsoyad'],start:['baslangic','baslangic adedi'],kstart:['kbaslangic','kbaslangic adedi'],soup:['corba','corba adedi'],dessert:['tatli','tatli adedi'],drink:['ferahlatanicecek','icecek','icecek adedi'],revenue:['genelciro','ciro','toplamciro'],target:['hedef','cirohedefi']};const ix={};for(const [key,names] of Object.entries(aliases))ix[key]=headers.findIndex(h=>names.map(normHead).includes(h));if(ix.date<0||ix.name<0)throw new Error('Tarih ve Personel sütunları zorunludur. Şablonu kullanabilirsin.');let added=0,updated=0,skipped=0;for(const r of rows.slice(1)){const rawDate=String(r[ix.date]||'').trim();let date=rawDate;if(/^\d{1,2}[./-]\d{1,2}[./-]\d{4}$/.test(date)){const p=date.split(/[./-]/);date=p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0');}else if(/^\d{4}\.\d{1,2}\.\d{1,2}$/.test(date))date=date.replace(/\./g,'-');const name=String(r[ix.name]||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!name){skipped++;continue;}const rec={id:date+'_'+name.toLocaleLowerCase('tr-TR'),date,name};for(const k of ['start','kstart','soup','dessert','drink','revenue','target'])rec[k]=ix[k]>=0?parseNum(r[ix[k]]):0;const old=data.staff.findIndex(x=>x.id===rec.id||(x.date===date&&String(x.name).toLocaleLowerCase('tr-TR')===name.toLocaleLowerCase('tr-TR')));if(old>=0){data.staff[old]={...data.staff[old],...rec};updated++;}else{data.staff.push(rec);added++;}}if(!added&&!updated)throw new Error('Geçerli kayıt bulunamadı. Tarihleri YYYY-AA-GG veya GG.AA.YYYY biçiminde yaz.');persist();renderStaff();document.getElementById('staffImportMsg').textContent=`Aktarım tamamlandı: ${added} yeni kayıt, ${updated} güncellenen kayıt, ${skipped} atlanan satır.`;alert(document.getElementById('staffImportMsg').textContent);}catch(err){alert('Aktarım yapılamadı: '+err.message);}e.target.value='';};if(isExcel)reader.readAsArrayBuffer(file);else reader.readAsText(file,'UTF-8');});
+
+['staffFilterDate','staffFilterName'].forEach(id=>document.getElementById(id).addEventListener('input',renderStaff));
+document.getElementById('staffDate').value=today();
+document.getElementById('staffFilterDate').value='';
+document.getElementById('staffExport').onclick=()=>{
+ const headers=['Tarih','Personel','Başlangıç','K.Başlangıç','Çorba','Tatlı','Ferahlatan içecek','Genel ciro','Hedef'];
+ const lines=[headers,...data.staff.map(x=>[x.date,x.name,x.start,x.kstart,x.soup,x.dessert,x.drink,x.revenue,x.target])];
+ const csv='\ufeff'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='personel-satislari.csv';a.click();URL.revokeObjectURL(url);
+};
+
+
+function dateOnly(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function setReportRange(kind){const now=new Date();let from,to=dateOnly(now);if(kind==='day')from=to;else if(kind==='week'){const day=(now.getDay()+6)%7;const start=new Date(now);start.setDate(now.getDate()-day);from=dateOnly(start);}else{from=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;}document.getElementById('reportFrom').value=from;document.getElementById('reportTo').value=to;renderSalesReport();}
+function renderSalesReport(){
+ const from=document.getElementById('reportFrom').value,to=document.getElementById('reportTo').value;
+ const panel=document.getElementById('salesReportPanel');
+ if(!from||!to){panel.innerHTML='<div class="notice">Başlangıç ve bitiş tarihlerini seç.</div>';return;}
+ if(from>to){panel.innerHTML='<div class="notice danger">Başlangıç tarihi bitiş tarihinden sonra olamaz.</div>';return;}
+ const rows=data.staff.filter(x=>x.date>=from&&x.date<=to);
+ const keys=['start','kstart','soup','dessert','drink'];
+ const sum=(arr,k)=>arr.reduce((a,x)=>a+Number(x[k]||0),0);
+ const totalRev=sum(rows,'revenue'),totalTarget=sum(rows,'target'),totalUnits=rows.reduce((a,x)=>a+keys.reduce((n,k)=>n+Number(x[k]||0),0),0);
+ const byName={};rows.forEach(x=>{const k=x.name;byName[k]=byName[k]||{name:k,count:0,revenue:0,target:0,start:0,kstart:0,soup:0,dessert:0,drink:0};const o=byName[k];o.count++;['revenue','target',...keys].forEach(f=>o[f]+=Number(x[f]||0));});
+ const ranking=Object.values(byName).sort((a,b)=>b.revenue-a.revenue);
+ const dayCount=new Set(rows.map(x=>x.date)).size;
+ panel.dataset.from=from;panel.dataset.to=to;
+ panel.innerHTML=`<div class="report-head"><h1>RESTORAN YÖNETİM RAPORU</h1><p>${fmtDate(from)} – ${fmtDate(to)}</p></div>
+ <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin:14px 0"><div class="stat"><span>Toplam ciro</span><strong>${money(totalRev)}</strong></div><div class="stat"><span>Toplam hedef</span><strong>${money(totalTarget)}</strong></div><div class="stat"><span>Hedef gerçekleşme</span><strong>${totalTarget?Math.round(totalRev/totalTarget*100)+'%':'-'}</strong></div><div class="stat"><span>Toplam ürün adedi</span><strong>${totalUnits.toLocaleString('tr-TR')}</strong></div><div class="stat"><span>Kayıtlı gün</span><strong>${dayCount}</strong></div><div class="stat"><span>Personel</span><strong>${ranking.length}</strong></div></div>
+ <h3>Ürün grubu toplamları</h3><div class="tablewrap"><table><thead><tr><th>Ürün grubu</th><th>Toplam adet</th></tr></thead><tbody><tr><td>Başlangıç</td><td>${sum(rows,'start')}</td></tr><tr><td>K. Başlangıç</td><td>${sum(rows,'kstart')}</td></tr><tr><td>Çorba</td><td>${sum(rows,'soup')}</td></tr><tr><td>Tatlı</td><td>${sum(rows,'dessert')}</td></tr><tr><td>Ferahlatan içecek</td><td>${sum(rows,'drink')}</td></tr><tr><th>Genel toplam</th><th>${totalUnits}</th></tr></tbody></table></div>
+ <h3>Personel performans sıralaması</h3><div class="tablewrap"><table><thead><tr><th>Sıra</th><th>Personel</th><th>Başlangıç</th><th>K.Baş.</th><th>Çorba</th><th>Tatlı</th><th>İçecek</th><th>Ciro</th><th>Hedef</th><th>Gerç.</th></tr></thead><tbody>${ranking.length?ranking.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td>${x.start}</td><td>${x.kstart}</td><td>${x.soup}</td><td>${x.dessert}</td><td>${x.drink}</td><td>${money(x.revenue)}</td><td>${money(x.target)}</td><td>${x.target?Math.round(x.revenue/x.target*100)+'%':'-'}</td></tr>`).join(''):'<tr><td colspan="10" class="empty">Bu tarih aralığında satış kaydı bulunamadı.</td></tr>'}</tbody><tfoot><tr><th colspan="2">GENEL TOPLAM</th><th>${sum(rows,'start')}</th><th>${sum(rows,'kstart')}</th><th>${sum(rows,'soup')}</th><th>${sum(rows,'dessert')}</th><th>${sum(rows,'drink')}</th><th>${money(totalRev)}</th><th>${money(totalTarget)}</th><th>${totalTarget?Math.round(totalRev/totalTarget*100)+'%':'-'}</th></tr></tfoot></table></div>
+ <p class="report-foot">Rapor, bu cihazda kayıtlı personel satışları esas alınarak oluşturulmuştur.</p>`;
+}
+document.getElementById('reportToday').onclick=()=>setReportRange('day');
+document.getElementById('reportWeek').onclick=()=>setReportRange('week');
+document.getElementById('reportMonth').onclick=()=>setReportRange('month');
+document.getElementById('runReport').onclick=renderSalesReport;
+document.getElementById('reportFrom').addEventListener('change',renderSalesReport);
+document.getElementById('reportTo').addEventListener('change',renderSalesReport);
+document.getElementById('printSalesReport').onclick=()=>{renderSalesReport();window.print();};
+document.getElementById('exportSalesReport').onclick=()=>{renderSalesReport();const from=document.getElementById('reportFrom').value,to=document.getElementById('reportTo').value;const rows=data.staff.filter(x=>x.date>=from&&x.date<=to);const headers=['Tarih','Personel','Başlangıç','K. Başlangıç','Çorba','Tatlı','Ferahlatan içecek','Ciro','Hedef'];const lines=[headers,...rows.map(x=>[x.date,x.name,x.start,x.kstart,x.soup,x.dessert,x.drink,x.revenue,x.target])];const csv='\ufeff'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=`yonetim-raporu-${from}-${to}.csv`;a.click();URL.revokeObjectURL(url);};
+// GÜNLÜK TABAK KAYIT SİSTEMİ
+data.plateEntries = Array.isArray(data.plateEntries) ? data.plateEntries : [];
+
+const plateDate = document.getElementById('plateEntryDate');
+const plateCount = document.getElementById('plateEntryCount');
+
+plateDate.value = today();
+
+function updatePlateTotals(){
+  const date = plateDate.value;
+  const month = date.slice(0,7);
+
+  const daily = data.plateEntries
+    .filter(x => x.date === date)
+    .reduce((s,x) => s + Number(x.count || 0), 0);
+
+  const monthly = data.plateEntries
+    .filter(x => x.date.slice(0,7) === month)
+    .reduce((s,x) => s + Number(x.count || 0), 0);
+
+  const goal = Number(data.monthlyGoals.goalPlates || 0);
+
+  document.getElementById('plateTodayTotal').textContent = daily;
+  document.getElementById('plateMonthTotal').textContent = monthly;
+  document.getElementById('plateRemaining').textContent = Math.max(0,goal-monthly);
+
+  document.getElementById('plateEntryHistory').innerHTML =
+    data.plateEntries.filter(x=>x.date.slice(0,7)===month)
+    .sort((a,b)=>b.date.localeCompare(a.date))
+    .map(x=>`
+      <div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #555">
+        <span>${x.date} — ${x.count} tabak</span>
+        <button class="secondary" data-edit-plate="${x.date}">Düzenle</button>
+      </div>
+    `).join('');
+
+  document.querySelectorAll('[data-edit-plate]').forEach(btn=>{
+    btn.onclick=()=>{
+      const entry=data.plateEntries.find(x=>x.date===btn.dataset.editPlate);
+      if(!entry)return;
+      plateDate.value=entry.date;
+      plateCount.value=entry.count;
+      updatePlateTotals();
+    };
+  });
+}
+
+plateDate.addEventListener('change',updatePlateTotals);
+
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('#savePlateEntry');
+  if(!btn)return;
+
+  e.preventDefault();
+
+  const date=plateDate.value;
+  const raw=plateCount.value;
+  const count=Number(raw);
+
+  if(!date || raw==='' || !Number.isInteger(count) || count<0){
+    alert('Tarih ve geçerli tabak sayısı girin.');
+    return;
+  }
+
+  const existing=data.plateEntries.find(x=>x.date===date);
+
+  if(existing){
+    existing.count=count;
+  }else{
+    data.plateEntries.push({date:date,count:count});
+  }
+
+  localStorage.setItem(key,JSON.stringify(data));
+
+  updatePlateTotals();
+  plateCount.value='';
+
+  alert('Günlük tabak sayısı kaydedildi.');
+},true);
+
+updatePlateTotals();
+render();
+</script>
+
+<script>
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const bar=document.getElementById('pwaInstallBar');if(bar)bar.style.display='block';});
+document.addEventListener('click',async e=>{if(e.target&&e.target.id==='pwaInstallBtn'&&deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;document.getElementById('pwaInstallBar').style.display='none';}});
+window.addEventListener('appinstalled',()=>{const bar=document.getElementById('pwaInstallBar');if(bar)bar.style.display='none';});
+</script>
+ <script src="./cloud.js"></script>
+<style>
+/* AKILLI RESTORAN - KOMPAKT MOR NEON TASARIM */
+:root {
+  --bg:#090914;
+  --panel:#171326;
+  --line:#38264e;
+  --text:#f5f1ff;
+  --muted:#b8accb;
+}
+body {
+  background:radial-gradient(ellipse at 15% 0%,#351044,transparent 38%),#090914!important;
+  color:var(--text)!important;
+}
+body>header {display:none!important}
+main {
+  margin-left:150px!important;
+  max-width:none!important;
+  padding:12px!important;
+}
+.tabs {
+  position:fixed!important;
+  z-index:9999!important;
+  left:0!important;
+  top:0!important;
+  bottom:0!important;
+  width:140px!important;
+  margin:0!important;
+  padding:12px 7px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  overflow-y:auto!important;
+  background:linear-gradient(180deg,#160d23,#090914)!important;
+  border-right:1px solid #74318c!important;
+}
+.tabs button {
+  width:100%!important;
+  text-align:left!important;
+  white-space:normal!important;
+  padding:10px 7px!important;
+  border:1px solid transparent!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  color:#eee7f8!important;
+  font-size:12px!important;
+}
+.tabs button.active {
+  background:linear-gradient(90deg,#8b087b,#4b155f)!important;
+  border-color:#c43be0!important;
+  color:white!important;
+}
+#dashboard {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+#dashboard>h2,#dashboard>.sub {display:none!important}
+.stats {
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin:0 0 10px!important;
+}
+.stats .stat {
+  min-width:0!important;
+  padding:11px!important;
+  border:1px solid #49305e!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#21152f,#100e1c)!important;
+  box-shadow:0 4px 15px #0005!important;
+}
+.stats .stat span {
+  color:#c6b5dc!important;
+  font-size:11px!important;
+}
+.stats .stat strong {
+  color:#fff!important;
+  font-size:18px!important;
+}
+.dash-grid {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:10px!important;
+  margin-top:0!important;
+}
+.dash-card {
+  min-width:0!important;
+  padding:11px!important;
+  border:1px solid #49305e!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#1d162b,#100e1c)!important;
+  box-shadow:0 4px 16px #0005!important;
+  overflow:hidden!important;
+}
+.dash-card h3 {
+  color:#f0d7ff!important;
+  font-size:13px!important;
+  margin:0 0 8px!important;
+}
+#dashRevenueChart svg {max-height:145px!important}
+#dashProductChart>div {height:145px!important}
+#dashStaffRanking>div {gap:6px!important}
+#dashStaffRanking>div>div {padding:7px 4px!important}
+#dashStockCards>div {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:6px!important;
+}
+@media(max-width:900px) {
+  main {margin-left:140px!important;padding:8px!important}
+  .stats {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .dash-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:520px) {
+  main {margin-left:126px!important;padding:6px!important}
+  .tabs {width:120px!important;padding:8px 5px!important}
+  .tabs button {font-size:10px!important;padding:8px 5px!important}
+  .stats .stat {padding:8px!important}
+  .stats .stat strong {font-size:15px!important}
+  .dash-card {padding:8px!important}
+  .dash-card h3 {font-size:11px!important}
+  #dashRevenueChart svg {max-height:115px!important}
+  #dashProductChart>div {height:120px!important}
+  #dashStaffRanking>div {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* ANA EKRAN SON DUZENLEME */
+.stats{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+.stats .stat:nth-child(2){
+  display:none!important;
+}
+.dash-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@media (orientation:landscape){
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (max-width:600px) and (orientation:portrait){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+ /* TD PREMIUM MINI DASHBOARD */
+#dashboard{position:relative!important}
+#dashboard:before{
+ content:"TD";position:fixed;right:8%;top:12%;
+ font-size:190px;font-weight:900;color:#d6a84b;
+ opacity:.025;pointer-events:none;z-index:-1
+}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+.stats .stat{
+ padding:9px!important;border:1px solid #98713c!important;
+ background:linear-gradient(145deg,#261936,#100d19)!important;
+ border-radius:13px!important
+}
+.stats .stat span:before{content:"₺ ";color:#e9bd65}
+.stats .stat strong{font-size:17px!important;color:#ffe2a1!important}
+.dash-grid{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:start!important;grid-auto-rows:min-content!important;
+ gap:8px!important
+}
+.dash-card{
+ height:auto!important;min-height:155px!important;
+ padding:9px!important;border:1px solid #a47a43!important;
+ background:linear-gradient(145deg,#21152d,#100d19)!important;
+ border-radius:13px!important;
+ box-shadow:0 0 13px #9b59b622!important
+}
+.dash-card h3{font-size:12px!important;color:#f5d58b!important}
+#dashRevenueChart svg{max-height:105px!important}
+#dashSalesDistribution [style*="width:145px"]{
+ width:95px!important;height:95px!important
+}
+#dashSalesDistribution [style*="width:82px"]{
+ width:58px!important;height:58px!important
+}
+#dashProductChart>div{
+ height:145px!important;gap:3px!important;padding:5px 1px!important
+}
+#dashProductChart small{
+ font-size:9px!important;line-height:1.2!important;
+ overflow-wrap:anywhere!important
+}
+#dashProductChart>div>div{gap:4px!important}
+#dashProductChart>div>div>div{max-width:30px!important}
+#dashStaffRanking>div{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:5px!important
+}
+#dashStaffRanking>div>div{padding:7px 3px!important}
+#dashStockCards>div{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:5px!important
+}
+#dashStockCards>div>div{padding:8px!important}
+@media(max-width:600px) and (orientation:portrait){
+ .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+} 
+/* ===== YENI KOMPAKT ANA PANEL ===== */
+#dashboard>h2,
+#dashboard>.sub{display:none!important}
+#dashboard{padding-top:8px!important}
+
+#dashboard .stats{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;
+ margin:0 0 10px!important
+}
+#dashboard .stats .stat:nth-child(2){display:none!important}
+#dashboard .stat{
+ min-width:0!important;
+ padding:10px 8px!important;
+ border:1px solid #9d7a49!important;
+ border-radius:12px!important;
+ background:linear-gradient(145deg,#30203f,#17111f)!important;
+ box-shadow:0 0 12px #a855f722!important
+}
+#dashboard .stat span{font-size:10px!important;color:#d8c6e8!important}
+#dashboard .stat strong{font-size:clamp(13px,2vw,19px)!important;color:#ffe2a1!important}
+
+#dashboard .dash-grid{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:9px!important;
+ align-items:stretch!important
+}
+#dashboard .dash-card{
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:9px!important;
+ border:1px solid #927044!important;
+ border-radius:13px!important;
+ background:linear-gradient(145deg,#251832,#14101c)!important;
+ box-shadow:0 5px 18px #0005,0 0 10px #a855f71c!important;
+ overflow:hidden!important
+}
+#dashboard .dash-card h3{
+ margin:0 0 7px!important;
+ font-size:12px!important;
+ color:#f4d58d!important
+}
+#dashRevenueChart svg{height:112px!important;max-height:112px!important}
+#dashSalesDistribution [style*="width:145px"]{
+ width:88px!important;height:88px!important
+}
+#dashSalesDistribution [style*="width:82px"]{
+ width:54px!important;height:54px!important
+}
+#dashSalesDistribution [style*="font-size:21px"]{font-size:15px!important}
+#dashSalesDistribution [style*="margin:9px 0"]{
+ margin:5px 0!important;font-size:10px!important
+}
+#dashProductChart>div{
+ height:145px!important;gap:4px!important;padding:5px 1px!important
+}
+#dashProductChart>div>div{gap:4px!important}
+#dashProductChart>div>div>div{max-width:28px!important}
+#dashProductChart small{
+ font-size:9px!important;line-height:1.15!important;
+ overflow-wrap:anywhere!important
+}
+#dashStaffRanking>div{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important
+}
+#dashStaffRanking>div>div{padding:7px 4px!important}
+#dashStockCards>div{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important
+}
+#dashStockCards>div>div{padding:8px!important}
+
+@media(min-width:1100px){
+ #dashboard .dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:900px){
+ #dashboard .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dashboard .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ #dashboard .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dashboard .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dashboard .dash-card{padding:7px!important}
+ #dashRevenueChart svg{height:95px!important}
+}
+@media(max-width:600px) and (orientation:landscape){
+ #dashboard .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #dashboard .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dashboard .dash-card{min-height:145px!important}
+}
+
+
+
+/* YENI ANA TASARIM - SIYAH ALTIN KIRMIZI */
+:root{
+ --bg:#070707;
+ --panel:#111114;
+ --gold:#f5bd45;
+ --gold2:#ffdf83;
+ --red:#c90019;
+ --green:#19d99a;
+ --purple:#c34cff;
+ --blue:#27c8ff;
+ --ink:#fff8e9;
+ --muted:#b9b5ad;
+ --line:#805b25;
+}
+html,body{
+ background:#070707!important;
+ color:var(--ink)!important;
+}
+body{
+ background:
+ radial-gradient(ellipse at 80% 0%,#241308 0%,transparent 42%),
+ linear-gradient(135deg,#080808,#101014 65%,#080808)!important;
+}
+body>main{
+ background:transparent!important;
+}
+body>main>.tabs{
+ background:linear-gradient(180deg,#170607,#080808)!important;
+ border-right:2px solid var(--red)!important;
+ box-shadow:5px 0 28px #d0002528!important;
+}
+body>main>.tabs button{
+ color:#fff!important;
+ background:transparent!important;
+ border:1px solid transparent!important;
+ border-radius:10px!important;
+ font-size:12px!important;
+ padding:11px 8px!important;
+}
+body>main>.tabs button.active{
+ background:linear-gradient(110deg,#a90016,#ed142b)!important;
+ border:1px solid #ff6674!important;
+ box-shadow:0 0 18px #e0003b70!important;
+ color:white!important;
+}
+.menu-group{
+ color:var(--gold2)!important;
+ border-color:#68451d!important;
+}
+#dashboard{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ padding:5px!important;
+}
+#dashboard>h2,#dashboard>.sub{
+ display:none!important;
+}
+#dashboard .stats{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:10px!important;
+ margin-bottom:12px!important;
+}
+#dashboard .stat{
+ background:linear-gradient(145deg,#24201a,#101012)!important;
+ border:1px solid var(--gold)!important;
+ border-radius:13px!important;
+ box-shadow:0 0 13px #f5bd4525,inset 0 0 12px #f5bd4510!important;
+ padding:13px!important;
+}
+#dashboard .stat span{
+ color:var(--gold2)!important;
+ font-size:11px!important;
+}
+#dashboard .stat strong{
+ color:white!important;
+ font-size:clamp(15px,2vw,23px)!important;
+}
+#dashboard .dash-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+ margin-top:10px!important;
+}
+#dashboard .dash-card{
+ min-width:0!important;
+ height:auto!important;
+ min-height:190px!important;
+ padding:13px!important;
+ border:1px solid var(--gold)!important;
+ border-radius:16px!important;
+ background:
+ radial-gradient(circle at 90% 0%,#38230d55,transparent 45%),
+ linear-gradient(145deg,#1b1916,#0d0d10)!important;
+ box-shadow:0 0 15px #f5bd4525,inset 0 0 15px #ffffff08!important;
+ overflow:hidden!important;
+}
+#dashboard .dash-card h3{
+ color:var(--gold2)!important;
+ font-size:14px!important;
+ margin:0 0 10px!important;
+}
+#dashboard .dash-card strong,
+#dashboard .dash-card b{
+ color:white!important;
+}
+#dashboard .dash-span{
+ grid-column:1/-1!important;
+}
+#dashboard svg{
+ max-width:100%!important;
+}
+#dashboard button{
+ border-radius:9px!important;
+}
+input,select,textarea{
+ background:#151515!important;
+ color:white!important;
+ border:1px solid #8b682f!important;
+}
+button.primary{
+ background:linear-gradient(110deg,#a90016,#e51b2d)!important;
+ border:1px solid #ff6674!important;
+ color:white!important;
+ box-shadow:0 0 12px #d0002545!important;
+}
+.panel:not(#dashboard){
+ background:linear-gradient(145deg,#191716,#0d0d10)!important;
+ border:1px solid #805b25!important;
+ color:white!important;
+}
+h1,h2,h3{
+ color:var(--gold2)!important;
+}
+@media(max-width:700px){
+ #dashboard .stats{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ #dashboard .dash-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+ }
+ #dashboard .dash-card{
+  min-height:160px!important;
+  padding:9px!important;
+ }
+}
+@media(max-width:600px) and (orientation:landscape){
+ #dashboard .stats{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ }
+ #dashboard .dash-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ }
+}
+/* GRAFİKLERİ KOMPAKTLAŞTIR */
+#dashboard .premium-graphs{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px!important;
+}
+#dashboard .dash-card{
+  min-height:145px!important;
+  height:auto!important;
+  padding:10px!important;
+  border-radius:13px!important;
+}
+#dashboard .dash-card h3{
+  font-size:12px!important;
+  margin:0 0 7px!important;
+}
+#dashboard .dash-card svg{
+  max-height:85px!important;
+}
+#dashboard .dash-card strong{
+  font-size:17px!important;
+}
+#dashboard .dash-card small{
+  font-size:9px!important;
+}
+#dashboard .sub{
+  display:none!important;
+}
+@media(max-width:600px) and (orientation:landscape){
+  #dashboard .premium-graphs{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  }
+/* HEDEF YÖNETİMİ - SİYAH ALTIN TASARIM */
+#targetManagement:not(.hidden){
+  display:grid;
+  gap:12px;
+  color:#fff;
+}
+
+#targetManagement .target-panel{
+  background:linear-gradient(145deg,#191716,#29221c);
+  border:1px solid #805b25;
+  border-radius:14px;
+  padding:14px;
+  box-shadow:0 4px 14px #0005;
+}
+
+#targetManagement h2,
+#targetManagement h3{
+  color:#e5b12d;
+  margin:0 0 12px;
+}
+
+#targetManagement .target-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+#targetManagement .target-card{
+  background:#211e1a;
+  border:1px solid #51412b;
+  border-radius:11px;
+  padding:12px;
+}
+
+#targetManagement .target-card strong{
+  display:block;
+  font-size:19px;
+  color:#f2c14e;
+  margin-top:6px;
+}
+
+#targetManagement input,
+#targetManagement select{
+  width:100%;
+  background:#151515;
+  color:white;
+  border:1px solid #80612e;
+  border-radius:8px;
+  padding:10px;
+  margin:5px 0 10px;
+}
+
+#targetManagement button{
+  border-radius:9px;
+  padding:10px 14px;
+  cursor:pointer;
+}
+
+#targetManagement .target-progress{
+  height:9px;
+  background:#403a30;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:8px;
+}
+
+#targetManagement .target-progress span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#a87916,#f5cf62);
+  border-radius:20px;
+}
+
+#targetManagement .target-warning{
+  color:#ff8585;
+}
+
+@media(max-width:600px){
+  #targetManagement .target-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+ }
+/* GENİŞ VE OKUNAKLI ANA SAYFA KUTULARI */
+#dashboard .dash-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:14px !important;
+}
+
+#dashboard .dash-card{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding:16px !important;
+}
+
+#dashboard .dash-grid > div:has(#plateEntryDate){
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box;
+}
+
+#dashboard .formgrid:has(#plateEntryDate){
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:12px !important;
+}
+
+#dashboard #plateEntryDate,
+#dashboard #plateEntryCount{
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  font-size:16px !important;
+}
+
+#dashboard #savePlateEntry{
+  width:100% !important;
+  padding:14px !important;
+  font-size:16px !important;
+}
+
+#dashboard .stats:has(#plateTodayTotal){
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+}
+
+#dashboard .stat{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:520px){
+  #dashboard .dash-grid{
+    grid-template-columns:1fr !important;
+  }
+  #dashboard .dash-grid > div:has(#plateEntryDate){
+    grid-column:1 !important;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const panel = document.getElementById('plateEntryPanel');
+  const hedef = document.getElementById('monthlyGoals');
+  const btn = document.getElementById('savePlateEntry');
+  const tarih = document.getElementById('plateEntryDate');
+  const sayi = document.getElementById('plateEntryCount');
+
+  if (panel && hedef) hedef.appendChild(panel);
+  if (!btn || !tarih || !sayi) return;
+
+  if (!tarih.value) tarih.value = new Date().toISOString().slice(0,10);
+
+  btn.onclick = function() {
+    const date = tarih.value;
+    const raw = sayi.value;
+    const count = Number(raw);
+
+    if (!date || raw === '' || !Number.isInteger(count) || count < 0) {
+      alert('Tarih ve geçerli tabak sayısı girin.');
+      return;
+    }
+
+    let data = JSON.parse(localStorage.getItem('restaurant-manager-v1') || '{}');
+    data.plateEntries = Array.isArray(data.plateEntries) ? data.plateEntries : [];
+
+    const old = data.plateEntries.find(x => x.date === date);
+    if (old) old.count = count;
+    else data.plateEntries.push({date, count});
+
+    localStorage.setItem('restaurant-manager-v1', JSON.stringify(data));
+
+    const month = date.slice(0,7);
+    const total = data.plateEntries
+      .filter(x => x.date && x.date.slice(0,7) === month)
+      .reduce((sum,x) => sum + Number(x.count || 0), 0);
+
+    const goal = Number(data.monthlyGoals?.goalPlates || 0);
+
+    document.getElementById('plateTodayTotal').textContent =
+      data.plateEntries.filter(x => x.date === date)
+      .reduce((sum,x) => sum + Number(x.count || 0), 0);
+
+    document.getElementById('plateMonthTotal').textContent = total;
+    document.getElementById('plateRemaining').textContent = Math.max(0,goal-total);
+
+    sayi.value = '';
+    alert('Tabak sayısı kaydedildi!');
+  };
+});
+</script>
+document.addEventListener('DOMContentLoaded', function() {
+  const panel = document.getElementById('plateEntryPanel');
+  const hedef = document.getElementById('monthlyGoals');
+
+  if (panel && hedef) {
+    panel.style.marginTop = '12px';
+    panel.style.padding = '12px';
+    panel.style.border = '1px solid #d9a441';
+    hedef.appendChild(panel);
+  }
+});
+</script>
+<script>if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>

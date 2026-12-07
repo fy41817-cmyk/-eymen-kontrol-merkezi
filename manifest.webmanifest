@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Akıllı Restoran Yönetim Sistemi",
+  "short_name": "Restoran Yönetimi",
+  "description": "Restoran operasyon, personel satış ve yönetim takip sistemi",
+  "lang": "tr-TR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf7f9",
+  "theme_color": "#68002f",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
